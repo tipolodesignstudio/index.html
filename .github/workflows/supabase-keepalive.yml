@@ -2,10 +2,13 @@ name: Supabase keepalive
 
 on:
   schedule:
-    # 07:23 UTC, daily. Supabase pauses free projects after ~7 days of no
-    # activity. Daily leaves plenty of margin, because GitHub's scheduler
-    # delays or drops runs when it is under load.
-    - cron: '23 7 * * *'
+    # Every 6 hours. Supabase does not pause on "no activity" but on
+    # insufficient activity: their docs want "a few user requests to the
+    # database each day over the previous week". One request a day sat under
+    # that line and drew pause warnings on 2026-11-15 and 2026-11-28 even
+    # though every run succeeded. Four runs, each making several queries,
+    # clear it with margin and survive GitHub's scheduler dropping some.
+    - cron: '23 */6 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -90,6 +93,7 @@ jobs:
           body="$(printf '{"last_seen":"%s"}' "$now")"
           code=""
           rc=0
+          ok=0
 
           for attempt in 1 2 3; do
             : > /tmp/resp.json
@@ -118,7 +122,8 @@ jobs:
               if grep -q '"last_seen"' /tmp/resp.json; then
                 echo "Supabase acknowledged the write at ${now}."
                 cat /tmp/resp.json
-                exit 0
+                ok=1
+                break
               fi
               echo "::error::HTTP 200 but no row was updated. Run .github/keepalive/keepalive.sql in the Supabase SQL editor: the table needs a row with id = 1, and the RLS update policy must allow this key."
               cat /tmp/resp.json || true
@@ -147,8 +152,25 @@ jobs:
             fi
           done
 
-          echo "::error::Could not reach Supabase after 3 attempts (last HTTP ${code}, curl exit ${rc}). If the project is paused, restore it from the dashboard first - this workflow prevents pausing, it cannot undo it."
-          exit 1
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::Could not reach Supabase after 3 attempts (last HTTP ${code}, curl exit ${rc}). If the project is paused, restore it from the dashboard first - this workflow prevents pausing, it cannot undo it."
+            exit 1
+          fi
+
+          # The pause check counts user queries, not workflow runs, so one
+          # write per day is not enough on its own. These extra reads are
+          # separate HTTP requests and therefore separate database queries.
+          # They are informational: the write above already proved the setup
+          # works, so a hiccup here must not fail the run.
+          for q in 'select=id' 'select=last_seen&id=eq.1' 'select=id&limit=1'; do
+            c="$(curl -sS -o /dev/null -w '%{http_code}' \
+              "${url}/rest/v1/keepalive?${q}" \
+              -H "apikey: ${key}" \
+              -H "Authorization: Bearer ${key}" 2>/dev/null || echo 000)"
+            echo "  extra read (${q}) -> HTTP ${c}"
+          done
+
+          echo "Done: 1 write + 3 reads this run."
 
       - name: Keep this repository active
         # Runs even when the ping fails. GitHub disables scheduled workflows in
@@ -160,7 +182,9 @@ jobs:
         run: |
           set -euo pipefail
 
-          date -u +%Y-%m-%dT%H:%M:%SZ > .github/keepalive/last-run.txt
+          # Date, not timestamp: at four runs a day this still changes once a
+          # day, so the repo keeps one heartbeat commit per day rather than four.
+          date -u +%Y-%m-%d > .github/keepalive/last-run.txt
 
           if [ -z "$(git status --porcelain .github/keepalive/last-run.txt)" ]; then
             echo "Nothing to commit."
