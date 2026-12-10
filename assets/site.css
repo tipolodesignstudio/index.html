@@ -398,3 +398,23 @@ td .ph{white-space:nowrap;}
 input[type="url"]{width:100%;font:inherit;font-size:1rem;color:var(--dark);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .2s var(--ease), box-shadow .2s var(--ease);}
 input[type="url"]:focus{border-color:var(--olive);box-shadow:0 0 0 4px rgba(92,107,47,.16);}
 .chips{margin-bottom:var(--s4);}
+
+/* studio objects + recent work */
+.objects figure{margin:0;}
+.objects figcaption{margin-top:var(--s2);font-size:var(--t-sm);color:var(--muted);}
+.make-list .card h3{font-size:var(--t-base);}
+.make-list .card p{margin-top:var(--s2);}
+.work-grid{display:grid;gap:var(--s5) var(--s4);}
+@media (min-width:760px){.work-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}}
+/* one project only: wide card, image beside text */
+@media (min-width:760px){
+  .work-card:only-child{display:grid;grid-template-columns:7fr 5fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:clamp(32px,5vw,72px);}
+  .work-card:only-child .media{grid-column:1;grid-row:1/-1;margin-bottom:0;}
+  .work-card:only-child > :not(.media){grid-column:2;}
+  .work-card:only-child > .eyebrow{grid-row:2;}
+  .work-card:only-child > h3{grid-row:3;}
+  .work-card:only-child > p{grid-row:4;}
+}
+.work-card .media{margin-bottom:var(--s3);}
+.work-card h3{margin-top:var(--s1);}
+.work-card p{margin-top:var(--s2);}
