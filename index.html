@@ -519,6 +519,7 @@
   .work-meta{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--olive);margin:.25rem 0 .5rem;}
   .work-card p:last-child{color:var(--ink-soft);font-size:var(--t-sm);}
   .work-art{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;box-shadow:inset 0 0 0 1px rgba(36,42,32,.08);}
+  .work-art img{width:100%;height:100%;object-fit:cover;}
   .work-art svg{width:100%;height:100%;transition:transform 1.2s var(--ease);}
   .work-card:hover .work-art svg{transform:scale(1.04);}
   .work-note{margin-top:var(--s-6);color:var(--ink-soft);font-size:var(--t-sm);}
@@ -847,6 +848,25 @@
         </article>
       </div>
       <p class="work-note reveal">Logos and brands since 2014, for clinics, consultants, cleaners, groomers, studios and start-ups.</p>
+    </div>
+  </section>
+
+  <!-- ============ OBJECTS (product line, phase two) ============
+       Ready for Tipolo's own 3D-printed product line. Hidden until the first
+       products exist: add cards inside .work-grid, then delete `hidden`. -->
+  <section class="work objects" id="objects" aria-labelledby="objects-title" hidden>
+    <div class="wrap">
+      <p class="eyebrow reveal">Objects</p>
+      <h2 id="objects-title" class="reveal" style="--d:.08s">Made in the studio.</h2>
+      <div class="work-grid">
+        <!-- product card template:
+        <article class="work-card reveal">
+          <div class="work-art"><img src="assets/objects/NAME.webp" width="800" height="600" loading="lazy" alt="ONE-SENTENCE DESCRIPTION"></div>
+          <h3>PRODUCT NAME</h3>
+          <p class="work-meta">3D printed · MATERIAL</p>
+          <p>SHORT DESCRIPTION. Made to order.</p>
+        </article> -->
+      </div>
     </div>
   </section>
 
