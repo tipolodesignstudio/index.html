@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /start/thanks/
 
 Sitemap: https://www.tipolo.ca/sitemap.xml
