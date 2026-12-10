@@ -503,7 +503,11 @@
   .hero-link{margin-left:var(--s-3);}
   .hero .h1-main{max-width:15ch;font-size:clamp(2.75rem, 1.6rem + 4.2vw, 4.75rem);}
   .section-head .copy-r .lede + .lede{margin-top:var(--s-2);}
-  .story-art .panel{border-radius:var(--radius);}
+  /* type-only About: big greeting left, story right (no photo for now) */
+  .story .grid{align-items:start;}
+  .story-head h2{font-size:var(--t-display);line-height:1;letter-spacing:-.03em;}
+  .story-body p:first-child{font-size:var(--t-lg);color:var(--ink);line-height:1.55;}
+  @media (min-width:900px){.story-body{grid-column:7 / span 6;padding-top:var(--s-6);}}
 
   /* services */
   .services{padding-block:var(--section) 0;}
@@ -977,30 +981,11 @@
   <!-- ============ STORY ============ -->
     <section class="story" aria-labelledby="story-title">
     <div class="wrap grid">
-      <div class="story-art art-l reveal">
-        <div class="panel" aria-hidden="true">
-          <!-- Illustration only: Jim prefers no photo for now -->
-          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
-            <rect width="400" height="500" fill="#2D371B"/>
-            <g fill="none" stroke="#A7B08A" stroke-opacity=".3" stroke-width="1.2">
-              <path d="M0 125H400M0 250H400M0 375H400M100 0V500M200 0V500M300 0V500"/>
-              <circle cx="200" cy="250" r="150"/>
-            </g>
-            <rect x="130" y="180" width="140" height="140" rx="38" fill="#F5F2E9"/>
-            <path d="M162 214h76M200 214v74" stroke="#2D371B" stroke-width="16" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <svg class="stamp" viewBox="0 0 140 140" aria-hidden="true">
-          <defs><path id="circ" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1 -104 0"/></defs>
-          <circle cx="70" cy="70" r="68" fill="#F5F2E9"/>
-          <text font-family="Roboto, sans-serif" font-size="11" font-weight="500" letter-spacing="2.4" fill="currentColor"><textPath href="#circ" textLength="322" lengthAdjust="spacing">BRAND · WEB · 3D PRINT · PORT MOODY ·</textPath></text>
-          <rect x="56" y="56" width="28" height="28" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
-          <path d="M63 64h14M70 64v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="copy-r">
+      <div class="copy-l story-head">
         <p class="eyebrow reveal">About the studio</p>
         <h2 id="story-title" class="reveal" style="--d:.08s">Hi, I'm Jim.</h2>
+      </div>
+      <div class="copy-r story-body">
         <p class="reveal" style="--d:.14s">I've been designing logos, brands and websites for more than 10 years, for start-ups and small businesses in Canada and the Philippines. Along the way I also trained in landscape architecture, which taught me to think about how things work in the real world, not just on a screen.</p>
         <p class="reveal" style="--d:.2s">Tipolo is where it all comes together. I work from Port Moody with a laptop, a sketchbook and a 3D printer, so I can design your brand, build your site and hand you a printed piece of it. I keep the studio small on purpose: you always deal with me.</p>
         <p class="signoff reveal" style="--d:.26s"><b>Jim Dema-ala</b>B.A., B.EnD. · Principal Designer, Tipolo Design Studio</p>
