@@ -35,8 +35,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.web3forms.com">
-<!-- Roboto for headings and body; Fredoka is loaded only for the wordmark (logo) -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Fredoka:wght@600&display=swap">
+<!-- Roboto for headings and body. Fredoka lives only inside the logo image (assets/tipolo-logo*.png), same as the inner pages. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
 
 <script>document.documentElement.classList.add('js');</script>
 
@@ -49,13 +49,13 @@
   :root{
     --cream:#F5F2E9;
     --cream-deep:#ECE7D9;
-    --paper:#FBFAF5;
+    --paper:#FBF9F3;      /* matches assets/site.css */
     --olive:#5C6B2F;
     --olive-deep:#3E4A1F;
     --sage:#A7B08A;
     --sage-soft:#D9DCC6;
     --ink:#242A20;
-    --ink-soft:#565C4E;
+    --ink-soft:#4F5646;   /* = site.css --muted, 7.3:1 on cream */
     --line:#D8D3C4;      /* Stone: decorative hairlines only */
     --field:#938D79;     /* form borders: 3.2:1 on paper (WCAG 1.4.11) */
     --forest:#2D371B;    /* deep bands */
@@ -83,8 +83,8 @@
     --col-gap:clamp(1rem, 2.4vw, 2rem);
     --section:clamp(5rem, 11vw, 9rem);
     --max:1200px;
-    --radius:20px;
-    --radius-sm:12px;
+    --radius:24px;        /* = site.css --radius-lg (image frames, cards) */
+    --radius-sm:14px;     /* = site.css --radius (fields) */
 
     --ease:cubic-bezier(.2,.7,.2,1);          /* shared with assets/site.css */
     --ease-in-out:cubic-bezier(.65,0,.35,1);
@@ -587,6 +587,66 @@
   @media (min-width:1000px){
     .process-steps{grid-template-columns:repeat(4, 1fr);gap:var(--col-gap);}
   }
+
+  /* ================================================================
+     Art-direction pass 2: one system with the inner pages (assets/site.css)
+     ================================================================ */
+  /* header: logo image + nav, same as inner pages */
+  .brand{display:inline-flex;align-items:center;line-height:0;text-decoration:none;}
+  .brand img{height:34px;width:auto;}
+  .site-footer .brand img{height:40px;}
+  .nav{display:flex;align-items:center;gap:var(--s-3);}
+  .nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:var(--t-sm);position:relative;padding:6px 0;}
+  .nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--olive);transform:scaleX(0);transform-origin:left;transition:transform var(--med) var(--ease);}
+  .nav a:not(.btn):hover::after,.nav a[aria-current="page"]::after{transform:scaleX(1);}
+  .nav .btn-sm{min-height:44px;padding:0 1.25rem;font-size:var(--t-sm);color:var(--cream);}
+  .nav-toggle{display:none;}
+  @media (max-width:820px){
+    .nav-toggle{
+      display:inline-flex;align-items:center;font:500 var(--t-sm)/1 var(--font);
+      background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:.625rem 1rem;cursor:pointer;
+    }
+    .nav{
+      position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;
+      background:var(--cream);border-bottom:1px solid var(--line);padding:var(--s-1) var(--gutter) var(--s-3);display:none;
+    }
+    .nav.is-open{display:flex;}
+    .nav a{padding:14px 0;font-size:var(--t-base);border-bottom:1px solid var(--line);}
+    .nav a:not(.btn)::after{display:none;}
+    .nav .btn-sm{margin-top:var(--s-2);border-bottom:0;justify-content:center;min-height:52px;}
+    .site-header.menu-open{background:var(--cream);}
+  }
+  .site-footer .footer-tag{max-width:38ch;}
+
+  /* eyebrows: same as inner pages (no rule, .08em) */
+  .eyebrow{letter-spacing:.08em;}
+  .eyebrow::before{display:none;}
+  .hero-sub{letter-spacing:.08em;}
+
+  /* focus ring on dark bands = site.css (broom) */
+  .start,.site-footer,.testimonial{--ring:#D9B44A;}
+  .start .form-card{--ring:var(--olive);}
+
+  /* hero headline: 3 balanced lines, not 5 */
+  .hero .h1-main{max-width:14em;font-size:clamp(2.5rem, 1.5rem + 3.4vw, 4.25rem);line-height:1.04;letter-spacing:-.025em;}
+  @media (min-width:900px){
+    .hero .copy-l{grid-column:1 / span 7;}
+    .hero .art-r{grid-column:8 / span 5;}
+  }
+  .hero-link{display:inline-block;margin-top:var(--s-1);}
+
+  /* service rows: the heading was smaller than the intro text around it */
+  .benefit-h{font-size:var(--t-xl);letter-spacing:-.02em;line-height:1.15;margin-bottom:var(--s-2);}
+  .service-more{margin-top:var(--s-3);}
+
+  /* start band: copy pins beside the long form instead of floating mid-way */
+  @media (min-width:900px){
+    .start .grid{align-items:start;}
+    .start .copy-l{position:sticky;top:calc(72px + var(--s-4));}
+  }
+  /* phones: the badge hung over the printed object; drop it below the frame */
+  @media (max-width:639px){.hero-art{margin-bottom:var(--s-4);}.hero-badge{bottom:calc(-1 * var(--s-5));}}
+  .field-hint{margin-top:.5rem;font-size:var(--t-xs);color:var(--ink-soft);line-height:1.45;}
 </style>
 </head>
 <body>
@@ -594,8 +654,14 @@
 
 <header class="site-header" id="top">
   <div class="wrap">
-    <a class="wordmark" href="#top" aria-label="Tipolo Design Studio, back to top"><b>Tipolo</b><span>Design Studio</span></a>
-    <a class="header-link" href="#start">Start a project</a>
+    <a class="brand" href="/" aria-current="page"><img src="/assets/tipolo-logo.png" alt="Tipolo Design Studio" width="759" height="247"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/services/">Services</a>
+      <a href="/studio/">Studio</a>
+      <a class="btn btn-sm" href="#start">Start a project</a>
+    </nav>
   </div>
 </header>
 
@@ -794,6 +860,7 @@
             <li>Branded logo pieces and client gifts</li>
             <li>Small custom runs in PLA, PETG, ABS, ASA or TPU</li>
           </ul>
+          <p class="service-more reveal" style="--d:.24s"><a class="link" href="/objects/">See custom pieces</a></p>
         </div>
         <div class="panel art-r reveal-img" aria-hidden="true">
           <span class="tag">3D print studio</span>
@@ -948,7 +1015,7 @@
         <p class="eyebrow reveal">Start a project</p>
         <h2 id="start-title" class="reveal" style="--d:.08s">Tell me what you're making.</h2>
         <p class="lede reveal" style="--d:.14s">A new logo, a site that finally works, a prototype to hold, or all three. A few details help me come to our free 20-minute intro call ready. It takes about two minutes.</p>
-        <p class="contact-line reveal" style="--d:.2s">Prefer email? <a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a></p>
+        <p class="contact-line reveal" style="--d:.2s">Prefer email? <a class="link" href="mailto:hello@tipolo.ca">hello@tipolo.ca</a></p>
       </div>
 
       <div class="form-card art-r reveal" style="--d:.12s">
@@ -1015,7 +1082,8 @@
 
           <div class="field">
             <label for="files">Link to files or your current site <span class="optional">(optional)</span></label>
-            <input type="url" id="files" name="files" placeholder="Google Drive, Dropbox or website link. For prints, an STL or 3MF.">
+            <input type="url" id="files" name="files" placeholder="https://" aria-describedby="files-hint">
+            <p class="field-hint" id="files-hint">Google Drive, Dropbox or your website. For prints, a link to an STL or 3MF.</p>
           </div>
 
           <div class="h-captcha" data-captcha="true"></div>
@@ -1039,36 +1107,32 @@
   <div class="wrap">
     <div class="footer-top">
       <div>
-        <a class="wordmark" href="#top"><b>Tipolo</b><span>Design Studio</span></a>
-        <p class="footer-tag">Branding, websites and 3D printing for small businesses and makers. Based in Port Moody, BC.</p>
+        <a class="brand" href="/"><img src="/assets/tipolo-logo-cream.png" alt="Tipolo Design Studio" width="759" height="247"></a>
+        <p class="footer-tag">Brand identity, websites and 3D-printed objects for small businesses and makers. Based in Port Moody, BC.</p>
       </div>
       <div class="footer-cols">
         <div>
-          <h2>Explore</h2>
+          <h2>Pages</h2>
           <ul>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#process">How it works</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/objects/">Custom pieces</a></li>
+            <li><a href="/studio/">Studio</a></li>
             <li><a href="#start">Start a project</a></li>
           </ul>
         </div>
         <div>
-          <h2>Contact</h2>
+          <h2>Get in touch</h2>
           <ul>
             <li><a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Studio</h2>
-          <ul>
-            <li>Port Moody, BC</li>
+            <li><a href="https://www.instagram.com/tipolodesignstudio/" rel="noopener">Instagram</a></li>
           </ul>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; <span id="year">2026</span> Tipolo Design Studio</span>
-      <span>Brand · Web · 3D print</span>
+      <span>&copy; <span id="year">2026</span> Tipolo Design Studio, Port Moody, BC</span>
+      <span>Branding, websites and 3D printing in Port Moody, BC</span>
     </div>
   </div>
 </footer>
@@ -1078,13 +1142,27 @@
   /* ---------- Header + reveal animations ---------- */
   (function () {
     var header = document.querySelector('.site-header');
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('site-nav');
+    if (toggle && nav) {
+      function setMenu(open) {
+        nav.classList.toggle('is-open', open);
+        header.classList.toggle('menu-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+      nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
+      });
+    }
     var stamp = document.querySelector('.story-art .stamp');
     var lastY = window.scrollY, ticking = false;
     function onScroll() {
       var y = window.scrollY;
       header.classList.toggle('scrolled', y > 12);
       /* tuck the header away while reading down, bring it back on any scroll up */
-      header.classList.toggle('tucked', y > 480 && y > lastY + 4 && !header.contains(document.activeElement));
+      header.classList.toggle('tucked', y > 480 && y > lastY + 4 && !header.contains(document.activeElement) && !header.classList.contains('menu-open'));
       if (y < lastY - 4) header.classList.remove('tucked');
       lastY = y;
       /* the studio stamp turns with the page instead of spinning forever */
