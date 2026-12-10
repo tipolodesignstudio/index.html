@@ -180,14 +180,13 @@ tbody tr:last-child td{border-bottom:0;}
 tbody th{font-weight:500;}
 td .ph{white-space:nowrap;}
 
-/* ---------- steps: huge light numerals ---------- */
-.steps{counter-reset:step;display:grid;gap:var(--s5) var(--col-gap);list-style:none;padding:0;margin:0;}
+/* ---------- steps: ruled columns, no numbering ---------- */
+.steps{display:grid;gap:var(--s5) var(--col-gap);list-style:none;padding:0;margin:0;}
 @media (min-width:760px){.steps{grid-template-columns:repeat(4, 1fr);}}
-.steps li{counter-increment:step;border-top:1px solid var(--dark);padding-top:var(--s3);}
-.steps li::before{content:"0" counter(step);display:block;font-size:clamp(3.5rem, 2rem + 4.4vw, 7rem);font-weight:300;line-height:1;letter-spacing:-.05em;color:var(--olive);margin-bottom:var(--s4);font-variant-numeric:tabular-nums;}
-.steps h3{font-size:var(--t-lg);}
+.steps li{border-top:1px solid var(--dark);padding-top:var(--s4);}
+.steps h3{font-size:var(--t-xl);font-weight:500;letter-spacing:-.02em;}
 .steps p{margin-top:var(--s2);font-size:var(--t-sm);color:var(--muted);}
-aside .steps li::before{font-size:var(--t-xl);margin-bottom:var(--s2);}
+aside .steps h3{font-size:var(--t-lg);}
 
 /* ---------- FAQ ---------- */
 .faq{border-top:1px solid var(--dark);}
@@ -215,10 +214,9 @@ aside .steps li::before{font-size:var(--t-xl);margin-bottom:var(--s2);}
 .facts div{border-top:1px solid var(--line);padding-top:var(--s3);}
 .facts b{display:block;font-weight:500;font-size:var(--t-lg);letter-spacing:-.01em;}
 .facts span{font-size:var(--t-sm);color:var(--muted);}
-.value{border-top:1px solid var(--dark);padding-top:var(--s3);}
-.value h3{font-size:var(--t-lg);}
+.value{border-top:1px solid var(--dark);padding-top:var(--s4);}
+.value h3{font-size:var(--t-xl);font-weight:500;letter-spacing:-.02em;}
 .value p{margin-top:var(--s2);color:var(--muted);font-size:var(--t-sm);}
-.value .num{display:block;font-size:clamp(3rem, 2rem + 3vw, 5rem);font-weight:300;line-height:1;letter-spacing:-.05em;color:var(--olive);margin-bottom:var(--s4);font-variant-numeric:tabular-nums;}
 .ack{font-size:var(--t-sm);color:var(--muted);max-width:var(--measure);border-left:2px solid var(--olive);padding-left:var(--s3);}
 
 /* ---------- CTA band (forest) ---------- */
@@ -369,8 +367,7 @@ textarea{min-height:132px;resize:vertical;}
 /* Service index rows */
 .svc-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--dark);}
 .svc{display:grid;gap:var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--line);position:relative;}
-.svc-num{font-size:var(--t-sm);color:var(--muted);font-variant-numeric:tabular-nums;}
-.svc h3{font-size:var(--t-2xl);font-weight:700;letter-spacing:-.03em;margin-top:var(--s2);transition:transform .45s var(--ease);}
+.svc h3{font-size:var(--t-2xl);font-weight:700;letter-spacing:-.03em;transition:transform .45s var(--ease);}
 .svc:hover h3{transform:translateX(8px);}
 .svc p{color:var(--muted);max-width:40ch;}
 .svc .ticks{list-style:none;padding:0;margin:var(--s3) 0 0;}
