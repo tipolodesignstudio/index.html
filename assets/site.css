@@ -418,3 +418,11 @@ input[type="url"]:focus{border-color:var(--olive);box-shadow:0 0 0 4px rgba(92,1
 .work-card .media{margin-bottom:var(--s3);}
 .work-card h3{margin-top:var(--s1);}
 .work-card p{margin-top:var(--s2);}
+/* studio tools list (stands in for photos) */
+.tools{margin:0;display:grid;gap:0;}
+.tools > div{display:grid;grid-template-columns:8rem 1fr;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--line);}
+.tools > div:first-child{border-top:0;padding-top:0;}
+.tools > div:last-child{padding-bottom:0;}
+.tools dt{font-weight:500;}
+.tools dd{margin:0;color:var(--muted);}
+.tools:hover{transform:none;box-shadow:none;}
