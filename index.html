@@ -578,6 +578,12 @@
     .work-grid{grid-template-columns:1fr 1fr;}
   }
   @media (min-width:1000px){.work-grid{grid-template-columns:repeat(3, 1fr);}}
+  /* grid adapts to however many cards remain */
+  @media (min-width:640px){
+    .work-card:only-child{grid-column:1 / -1;display:grid;grid-template-columns:1.3fr 1fr;gap:0 var(--s-6);align-items:center;}
+    .work-card:only-child h3{margin-top:0;font-size:var(--t-xl);}
+  }
+  @media (min-width:1000px){.work-grid:has(> .work-card:nth-child(2):last-child){grid-template-columns:1fr 1fr;}}
   @media (min-width:1000px){
     .process-steps{grid-template-columns:repeat(4, 1fr);gap:var(--col-gap);}
   }
@@ -824,27 +830,35 @@
             <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#E7EDE0"/><rect x="60" y="50" width="280" height="190" rx="10" fill="#FBFAF5" stroke="#242A20" stroke-width="2"/><path d="M60 76H340" stroke="#242A20" stroke-width="2"/><rect x="80" y="96" width="110" height="12" rx="4" fill="#242A20"/><rect x="80" y="116" width="80" height="12" rx="4" fill="#242A20"/><rect x="210" y="96" width="110" height="74" rx="6" fill="#A7B08A"/><rect x="80" y="186" width="70" height="36" rx="5" fill="#ECE7D9"/><rect x="165" y="186" width="70" height="36" rx="5" fill="#ECE7D9"/><rect x="250" y="186" width="70" height="36" rx="5" fill="#ECE7D9"/></svg>
             <span class="tag">Website</span>
           </div>
+          <div class="work-body">
           <h3>Connect Landscape Architecture</h3>
           <p class="work-meta">Vancouver · 2026</p>
           <p>Website redesign and move to a new platform, launched November 2026, with an operations guide so staff can add projects and posts themselves.</p>
+          </div>
         </article>
+        <!-- 2023 card: delete this <article> to remove it -->
         <article class="work-card reveal" style="--d:.08s">
           <div class="work-art" aria-hidden="true">
             <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#2D371B"/><rect x="70" y="70" width="150" height="90" rx="8" fill="#F5F2E9"/><circle cx="105" cy="105" r="16" fill="#5C6B2F"/><rect x="90" y="134" width="80" height="7" rx="3.5" fill="#242A20"/><rect x="200" y="120" width="130" height="110" rx="8" fill="#FBFAF5" transform="rotate(6 265 175)"/><rect x="220" y="140" width="70" height="8" rx="4" fill="#242A20" transform="rotate(6 265 175)"/><rect x="220" y="160" width="90" height="5" rx="2.5" fill="#D8D3C4" transform="rotate(6 265 175)"/><rect x="220" y="172" width="80" height="5" rx="2.5" fill="#D8D3C4" transform="rotate(6 265 175)"/></svg>
             <span class="tag">Website · Squarespace</span>
           </div>
+          <div class="work-body">
           <h3>East Manila Ink</h3>
           <p class="work-meta">2023</p>
-          <p>Website design: a five-page site on Squarespace.</p>
+          <p>A five-page Squarespace website.</p>
+          </div>
         </article>
+        <!-- 2023 card: delete this <article> to remove it -->
         <article class="work-card reveal" style="--d:.16s">
           <div class="work-art" aria-hidden="true">
             <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#ECE7D9"/><rect x="90" y="60" width="120" height="170" rx="6" fill="#FBFAF5" stroke="#242A20" stroke-width="2"/><rect x="108" y="80" width="40" height="40" rx="10" fill="#242A20"/><rect x="108" y="140" width="80" height="6" rx="3" fill="#D8D3C4"/><rect x="108" y="152" width="64" height="6" rx="3" fill="#D8D3C4"/><rect x="240" y="40" width="80" height="220" rx="6" fill="#5C6B2F"/><rect x="256" y="60" width="48" height="48" rx="12" fill="#F5F2E9"/><path d="M262 210h36M262 222h28" stroke="#F5F2E9" stroke-width="4" stroke-linecap="round"/></svg>
             <span class="tag">Online store · Shopify</span>
           </div>
+          <div class="work-body">
           <h3>Riman K-Beauty</h3>
           <p class="work-meta">2023</p>
-          <p>Shopify store design.</p>
+          <p>A Shopify e-commerce store.</p>
+          </div>
         </article>
       </div>
     </div>
