@@ -21,3 +21,14 @@ without it Pages would answer every unknown URL with the homepage.
 
 `CNAME` is only used by GitHub Pages. The build leaves it out, and it can be
 deleted once GitHub Pages is turned off.
+
+## Password lock
+
+`functions/_middleware.js` puts the whole site behind a password while the
+`SITE_PASSWORD` variable is set (Settings -> Variables and Secrets, type
+**Secret**, Production and Preview). Browsers show their own sign-in box; any
+user name works, only the password is checked. Locked pages are sent with
+`noindex` so search engines skip them.
+
+To open the site to the public: delete `SITE_PASSWORD`, then redeploy the
+latest deployment (Deployments -> ... -> Retry deployment).

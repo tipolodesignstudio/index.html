@@ -16,6 +16,7 @@ tar -cf - \
   --exclude=./.git \
   --exclude=./.github \
   --exclude=./.cloudflare \
+  --exclude=./functions \
   --exclude=./.claude \
   --exclude=./_site \
   --exclude=./CNAME \
@@ -28,6 +29,7 @@ test -f _site/index.html
 test -f _site/404.html
 test -f _site/assets/site.css
 test ! -e _site/.github
+test ! -e _site/functions
 
 echo "Published files:"
 find _site -type f | sort
