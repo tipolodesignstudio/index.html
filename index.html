@@ -1,278 +1,893 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tipolo Design Studio — Under Construction</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Landscape Design Vancouver &amp; Fraser Valley | Tipolo</title>
+<meta name="description" content="Residential landscape design for Metro Vancouver and Fraser Valley homes. See your garden in 3D before anything is built. Book a design consultation.">
+<link rel="canonical" href="https://www.tipolo.ca/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F5F2E9">
+<meta name="format-detection" content="telephone=no">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tipolo Design Studio">
+<meta property="og:title" content="Landscape Design Vancouver &amp; Fraser Valley | Tipolo">
+<meta property="og:description" content="Residential landscape design for Metro Vancouver and Fraser Valley homes. See your garden in 3D before anything is built. Book a design consultation.">
+<meta property="og:url" content="https://www.tipolo.ca/">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Landscape Design Vancouver &amp; Fraser Valley | Tipolo">
+<meta name="twitter:description" content="Residential landscape design for Metro Vancouver and Fraser Valley homes. See your garden in 3D before anything is built. Book a design consultation.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Tipolo Design Studio",
+  "description": "Residential landscape design services",
+  "url": "https://www.tipolo.ca/",
+  "email": "hello@tipolo.ca",
+  "areaServed": [
+    { "@type": "Place", "name": "Metro Vancouver, BC" },
+    { "@type": "Place", "name": "Fraser Valley, BC" }
+  ]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap">
+<link rel="preconnect" href="https://api.web3forms.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fredoka:wght@400..600&display=swap">
+
+<script>document.documentElement.classList.add('js');</script>
+
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;}
+  /* ================================================================
+     Tipolo palette
+     Cream #F5F2E9 · Olive #5C6B2F · Ink #242A20 (brand)
+     Supporting tones are tints/shades of the brand colours.
+     ================================================================ */
+  :root{
+    --cream:#F5F2E9;
+    --cream-deep:#ECE7D9;
+    --paper:#FBFAF5;
+    --olive:#5C6B2F;
+    --olive-deep:#3E4A1F;
+    --sage:#A7B08A;
+    --sage-soft:#D9DCC6;
+    --ink:#242A20;
+    --ink-soft:#565C4E;
+    --line:#D8D3C4;      /* Stone */
+    --forest:#2D371B;    /* deep bands, footer */
+    --mist:#E7EDE0;      /* soft panels */
+    --broom:#D9B44A;     /* rare highlight / focus */
+
+    --font-display:'Fredoka', ui-rounded, "Segoe UI", system-ui, sans-serif;
+    --font:'Figtree', "Segoe UI", system-ui, -apple-system, sans-serif;
+
+    --gutter:clamp(1.25rem, 5vw, 3rem);
+    --section:clamp(5.5rem, 14vw, 10rem);
+    --max:1180px;
+    --radius:22px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
   body{
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:#F5F2E9;
-    color:#242A20;
-    font-family:'Fredoka', ui-rounded, "Segoe UI", system-ui, sans-serif;
-    text-align:center;
-    padding:24px;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--font);
+    font-weight:400;
+    font-size:1.0625rem;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
   }
-  .card{
-    max-width:460px;
-    width:100%;
-    padding:40px 0;
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  :focus-visible{outline:3px solid var(--olive);outline-offset:4px;border-radius:6px;}
+
+  .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter);}
+  .skip{
+    position:absolute;left:1rem;top:-4rem;z-index:100;
+    background:var(--ink);color:var(--cream);padding:.7rem 1rem;border-radius:10px;text-decoration:none;
   }
-  .tag{
-    font-size:34px;
-    letter-spacing:0.02em;
-    text-transform:uppercase;
-    color:#242A20;
-    margin-bottom:14px;
-    font-weight:700;
-    line-height:1.2;
+  .skip:focus{top:1rem;}
+
+  /* ---------- Type ---------- */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.7rem;
+    font-size:.78rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--olive);
   }
-  .tagline{
-    font-size:14px;
-    color:#565C4E;
-    letter-spacing:0.01em;
-    margin-bottom:28px;
-    line-height:1.5;
+  .eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor;opacity:.7;}
+  h1,h2,h3,.h1-main,.wordmark,.btn,.eyebrow,.benefit-num,.facts dd,.steps li::before,.header-link{font-family:var(--font-display);}
+  h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.06;color:var(--ink);}
+  h2{font-size:clamp(2.1rem, 6.4vw, 3.6rem);}
+  h3{font-size:1.25rem;letter-spacing:-.01em;line-height:1.3;}
+  .lede{font-size:clamp(1.08rem, 2.4vw, 1.25rem);color:var(--ink-soft);line-height:1.7;max-width:34em;}
+
+  /* ---------- Button ---------- */
+  .btn{
+    --b:var(--olive);
+    display:inline-flex;align-items:center;justify-content:center;gap:.75rem;
+    min-height:56px;padding:0 1.9rem;
+    font:600 1.02rem/1 var(--font-display);letter-spacing:.01em;
+    color:var(--cream);background:var(--b);
+    border:none;border-radius:999px;text-decoration:none;cursor:pointer;
+    box-shadow:0 1px 0 rgba(255,255,255,.18) inset, 0 14px 30px -14px rgba(62,74,31,.65);
+    transition:background .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
   }
-  h1{
-    font-size:18px;
-    font-weight:500;
-    letter-spacing:-0.005em;
-    color:#565C4E;
-    margin-bottom:16px;
+  .btn svg{transition:transform .35s var(--ease);}
+  .btn:hover{--b:var(--olive-deep);transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.18) inset, 0 20px 36px -16px rgba(62,74,31,.75);}
+  .btn:hover svg{transform:translateY(2px);}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    padding-top:env(safe-area-inset-top);
+    transition:background .4s var(--ease), box-shadow .4s var(--ease);
   }
-  p{
-    font-size:16px;
-    color:#565C4E;
-    line-height:1.6;
-    margin-bottom:28px;
+  .site-header.scrolled{
+    background:rgba(245,242,233,.86);
+    -webkit-backdrop-filter:saturate(140%) blur(14px);backdrop-filter:saturate(140%) blur(14px);
+    box-shadow:0 1px 0 var(--line);
   }
-  a{
-    color:#5C6B2F;
-    font-weight:600;
-    text-decoration:none;
-    border-bottom:2px solid #5C6B2F;
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .wordmark{display:flex;align-items:baseline;gap:.5rem;text-decoration:none;color:var(--ink);}
+  .wordmark b{font-weight:600;font-size:1.45rem;letter-spacing:-.01em;}
+  .wordmark span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);display:none;}
+  .header-link{
+    font-size:.95rem;font-weight:500;text-decoration:none;color:var(--ink);
+    padding:.55rem 1.1rem;border:1.5px solid var(--ink);border-radius:999px;
+    transition:background .3s var(--ease), color .3s var(--ease);
   }
-  a:hover{
-    color:#3E4A1F;
+  .header-link:hover{background:var(--ink);color:var(--cream);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:calc(72px + clamp(2.5rem, 8vw, 5rem)) 0 clamp(3.5rem, 9vw, 6rem);
+    overflow:hidden;
   }
-  form{
-    text-align:left;
-    margin-top:8px;
+  .hero-grid{display:grid;gap:clamp(2.75rem, 7vw, 4rem);align-items:center;}
+  .hero h1.eyebrow{display:flex;line-height:1.5;letter-spacing:.18em;font-weight:500;color:var(--olive);}
+  .h1-main{
+    margin:1.4rem 0 1.5rem;font-weight:500;color:var(--ink);
+    font-size:clamp(2.75rem, 11vw, 5.6rem);
+    line-height:.98;letter-spacing:-.035em;
+    max-width:12ch;
   }
-  .field{
-    margin-bottom:16px;
+  .h1-main em{font-style:normal;color:var(--olive);}
+  .hero .lede{margin-bottom:2.4rem;}
+  .hero-meta{margin-top:1.4rem;font-size:.9rem;color:var(--ink-soft);}
+
+  .hero-art{position:relative;margin-inline:auto;width:min(100%, 520px);}
+  .arch{
+    position:relative;aspect-ratio:4/5;width:100%;
+    border-radius:999px 999px var(--radius) var(--radius);
+    overflow:hidden;background:var(--sage-soft);
+    box-shadow:0 40px 80px -40px rgba(36,42,32,.45);
   }
-  label{
-    display:block;
-    font-size:13px;
-    font-weight:600;
-    color:#242A20;
-    margin-bottom:6px;
+  .arch svg{width:100%;height:100%;}
+  .arch-ring{
+    position:absolute;inset:-14px;border:1.5px solid var(--olive);opacity:.28;
+    border-radius:999px 999px calc(var(--radius) + 10px) calc(var(--radius) + 10px);
+    pointer-events:none;
   }
-  input[type="text"],
-  input[type="email"],
-  input[type="tel"],
-  textarea{
-    width:100%;
-    font-family:inherit;
-    font-size:15px;
-    color:#242A20;
-    background:#FFFFFF;
-    border:1px solid #D8D3C4;
-    border-radius:8px;
-    padding:11px 12px;
-    outline:none;
-    transition:border-color 0.15s ease;
+  .hero-badge{
+    position:absolute;left:-.5rem;bottom:2.2rem;
+    background:var(--paper);border-radius:16px;padding:1rem 1.2rem;
+    box-shadow:0 18px 40px -22px rgba(36,42,32,.5);
+    display:flex;align-items:center;gap:.85rem;max-width:240px;
+    font-size:.88rem;line-height:1.35;color:var(--ink-soft);
   }
-  input[type="text"]:focus,
-  input[type="email"]:focus,
-  input[type="tel"]:focus,
-  textarea:focus{
-    border-color:#5C6B2F;
+  .hero-badge b{display:block;color:var(--ink);font-weight:600;font-size:.95rem;}
+  .hero-badge i{
+    flex:none;width:38px;height:38px;border-radius:50%;background:var(--olive);
+    display:grid;place-items:center;
   }
-  textarea{
-    min-height:96px;
-    resize:vertical;
+
+  /* layered landscape motion */
+  .js .layer{transform:translateY(18%);opacity:0;transition:transform 1.6s var(--ease), opacity 1.2s var(--ease);}
+  .js .loaded .layer{transform:none;opacity:1;}
+  .js .loaded .layer.l2{transition-delay:.12s;}
+  .js .loaded .layer.l3{transition-delay:.24s;}
+  .js .loaded .layer.l4{transition-delay:.36s;}
+  .js .loaded .layer.l5{transition-delay:.48s;}
+  .sun{transform-origin:center;animation:breathe 9s ease-in-out infinite;}
+  @keyframes breathe{50%{transform:translateY(6px) scale(1.03);}}
+
+  /* ---------- Trust strip ---------- */
+  .trust{border-block:1px solid var(--line);background:var(--paper);}
+  .trust ul{
+    list-style:none;display:grid;grid-template-columns:1fr 1fr;
+    gap:1.6rem 1.5rem;padding-block:2rem;
   }
-  .h-captcha{
-    margin-bottom:16px;
-    display:flex;
-    justify-content:center;
+  .trust li{display:flex;align-items:flex-start;gap:.8rem;font-size:.95rem;line-height:1.35;color:var(--ink-soft);}
+  .trust li b{display:block;color:var(--ink);font-weight:500;font-size:1rem;}
+  .trust svg{flex:none;margin-top:.15rem;}
+
+  /* ---------- Benefits ---------- */
+  .benefits{padding-block:var(--section) 0;}
+  .section-head{max-width:40rem;margin-bottom:clamp(3.5rem, 9vw, 6rem);}
+  .section-head h2{margin:1.1rem 0 1.2rem;}
+
+  .benefit{
+    display:grid;gap:2.25rem;align-items:center;
+    padding-bottom:clamp(4.5rem, 12vw, 8rem);
   }
-  button[type="submit"]{
-    width:100%;
-    font-family:inherit;
-    font-size:15px;
-    font-weight:600;
-    color:#F5F2E9;
-    background:#5C6B2F;
-    border:none;
-    border-radius:8px;
-    padding:13px 12px;
-    cursor:pointer;
-    transition:background 0.15s ease;
+  .benefit-num{
+    font-size:.85rem;font-weight:500;letter-spacing:.16em;color:var(--olive);
+    display:flex;align-items:center;gap:.8rem;margin-bottom:1.1rem;
   }
-  button[type="submit"]:hover{
-    background:#3E4A1F;
+  .benefit-num::after{content:"";height:1px;width:48px;background:var(--line);}
+  .benefit h3{font-size:clamp(1.7rem, 4.6vw, 2.5rem);letter-spacing:-.025em;line-height:1.1;margin-bottom:1.1rem;}
+  .benefit p{color:var(--ink-soft);max-width:32em;}
+  .ticks{list-style:none;margin-top:1.6rem;display:grid;gap:.8rem;}
+  .ticks li{display:flex;gap:.8rem;align-items:flex-start;line-height:1.45;}
+  .ticks li::before{
+    content:"";flex:none;width:20px;height:20px;margin-top:.1rem;border-radius:50%;
+    background:var(--sage-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.6' fill='none' stroke='%235C6B2F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
   }
-  button[type="submit"]:disabled{
-    opacity:0.6;
-    cursor:not-allowed;
+  .panel{
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    aspect-ratio:5/4;background:var(--cream-deep);
   }
-  .form-note{
-    font-size:12px;
-    color:#7C8A6B;
-    margin-top:12px;
-    margin-bottom:0;
-    line-height:1.5;
+  .panel svg{width:100%;height:100%;}
+  .panel.tall{border-radius:var(--radius) var(--radius) 999px 999px;aspect-ratio:4/5;}
+
+  /* ---------- Testimonial ---------- */
+  .testimonial{
+    background:var(--forest);color:var(--cream);
+    padding-block:var(--section);position:relative;overflow:hidden;
   }
-  .status-msg{
-    display:none;
-    font-size:14px;
-    line-height:1.6;
-    padding:14px 16px;
-    border-radius:8px;
-    margin-top:16px;
-    text-align:left;
+  .testimonial .eyebrow{color:var(--sage);}
+  .testimonial .quote{max-width:52rem;margin-inline:auto;text-align:center;}
+  .quote-mark{width:54px;height:54px;margin:1.8rem auto 1.6rem;color:var(--sage);}
+  .testimonial blockquote p{
+    font-size:clamp(1.55rem, 4.6vw, 2.5rem);line-height:1.3;letter-spacing:-.018em;font-weight:400;
+    color:var(--cream);
   }
-  .status-msg.success{
-    background:#E7EDE0;
-    color:#3F4B33;
+  .testimonial figcaption{margin-top:2.2rem;font-size:.95rem;color:var(--sage);}
+  .testimonial figcaption b{display:block;color:var(--cream);font-weight:500;font-size:1.05rem;margin-bottom:.15rem;}
+  .project{display:grid;gap:2.5rem;align-items:center;position:relative;}
+  .project h2{color:var(--cream);margin:1.1rem 0 1.3rem;}
+  .project p{color:var(--sage-soft);max-width:32em;}
+  .facts{display:grid;grid-template-columns:repeat(3, 1fr);gap:1rem;margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid rgba(217,220,198,.2);}
+  .facts dt{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:.35rem;}
+  .facts dd{font-size:clamp(1.1rem, 3.4vw, 1.5rem);color:var(--cream);line-height:1.2;}
+  .project-art{border-radius:var(--radius);overflow:hidden;aspect-ratio:5/4;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);}
+  .project-art svg{width:100%;height:100%;}
+  .quote{margin-bottom:var(--section);}
+  .promises{margin-top:clamp(4.5rem, 12vw, 7rem);padding-top:clamp(3rem, 8vw, 4.5rem);border-top:1px solid rgba(217,220,198,.2);}
+  .promises-title{color:var(--cream);font-size:clamp(1.7rem, 4.6vw, 2.5rem);margin-bottom:2.5rem;}
+  .promises ul{list-style:none;display:grid;gap:2rem;}
+  .promises li{color:var(--sage-soft);line-height:1.55;padding-left:1.2rem;border-left:2px solid var(--sage);}
+  .promises b{display:block;color:var(--cream);font-family:var(--font-display);font-weight:500;font-size:1.15rem;line-height:1.3;margin-bottom:.4rem;}
+  .testimonial .leaf{position:absolute;opacity:.08;color:var(--sage);pointer-events:none;}
+  .testimonial .leaf.a{width:300px;right:-80px;top:-40px;transform:rotate(18deg);}
+  .testimonial .leaf.b{width:240px;left:-90px;bottom:-60px;transform:rotate(-160deg);}
+
+  /* ---------- Story ---------- */
+  .story{padding-block:var(--section);}
+  .story-grid{display:grid;gap:3rem;align-items:center;}
+  .story h2{margin:1.1rem 0 1.5rem;}
+  .story p + p{margin-top:1.1rem;}
+  .story p{color:var(--ink-soft);}
+  .story .signoff{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.92rem;line-height:1.5;}
+  .story .signoff b{display:block;color:var(--ink);font-weight:500;font-size:1.1rem;}
+  .story-art{position:relative;max-width:460px;width:100%;margin-inline:auto;}
+  .story-art .panel{aspect-ratio:1/1;border-radius:50%;}
+  .story-art .stamp{
+    position:absolute;right:.25rem;bottom:.25rem;width:clamp(104px, 28vw, 132px);height:clamp(104px, 28vw, 132px);
+    animation:spin 40s linear infinite;color:var(--olive);
   }
-  .status-msg.error{
-    background:#F5E3DC;
-    color:#7A3F1D;
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ---------- Inquiry ---------- */
+  .inquire{padding-block:0 var(--section);}
+  .inquire-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);
+    padding:clamp(1.75rem, 5vw, 3.5rem);
+    display:grid;gap:2.5rem;
+    box-shadow:0 40px 80px -60px rgba(36,42,32,.45);
   }
-  .divider{
-    height:1px;
-    background:#DCD7C9;
-    margin:32px 0;
+  .inquire h2{margin:1.1rem 0 1.2rem;}
+  .steps{list-style:none;counter-reset:s;margin-top:2rem;display:grid;gap:1.2rem;}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:1rem;align-items:start;color:var(--ink-soft);line-height:1.5;}
+  .steps li::before{
+    content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+    border:1.5px solid var(--olive);color:var(--olive);font-weight:500;
   }
-  .contact-line{
-    font-size:14px;
-    color:#565C4E;
+  .steps b{display:block;color:var(--ink);font-weight:500;}
+  .contact-line{margin-top:2rem;font-size:.95rem;color:var(--ink-soft);overflow-wrap:anywhere;}
+  .contact-line a{color:var(--olive);font-weight:600;text-decoration:none;border-bottom:2px solid var(--olive);}
+  .contact-line a:hover{color:var(--olive-deep);}
+
+  form{display:grid;gap:1.1rem;}
+  label{display:block;font-size:.85rem;font-weight:500;color:var(--ink);margin-bottom:.45rem;letter-spacing:.01em;}
+  input[type="text"],input[type="email"],input[type="tel"],textarea{
+    width:100%;font:400 1rem/1.4 var(--font); /* 16px+ prevents iOS zoom */
+    color:var(--ink);background:#fff;
+    border:1.5px solid var(--line);border-radius:12px;padding:.85rem 1rem;outline:none;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  input:focus,textarea:focus{border-color:var(--olive);box-shadow:0 0 0 4px rgba(92,107,47,.16);}
+  textarea{min-height:130px;resize:vertical;}
+  .h-captcha{display:flex;justify-content:center;min-height:78px;}
+  button[type="submit"]{width:100%;}
+  button[type="submit"]:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none;}
+  .form-note{font-size:.82rem;color:#667359;text-align:center;line-height:1.5;}
+  .status-msg{display:none;font-size:.95rem;line-height:1.6;padding:1rem 1.1rem;border-radius:12px;}
+  .status-msg.success{background:#E7EDE0;color:#3F4B33;}
+  .status-msg.error{background:#F5E3DC;color:#7A3F1D;}
+
+  /* ---------- Footer ---------- */
+  .site-footer{background:var(--ink);color:var(--sage-soft);padding:clamp(4rem, 10vw, 6rem) 0 2.5rem;}
+  .footer-top{display:grid;gap:2.5rem;padding-bottom:3rem;border-bottom:1px solid rgba(217,220,198,.18);}
+  .site-footer .wordmark{color:var(--cream);}
+  .site-footer .wordmark span{display:inline;color:var(--sage);}
+  .footer-tag{margin-top:1rem;max-width:22rem;line-height:1.6;}
+  .footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+  .footer-cols h4{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--sage);margin-bottom:1rem;}
+  .footer-cols ul{list-style:none;display:grid;gap:.6rem;}
+  .footer-cols a{color:var(--cream);text-decoration:none;overflow-wrap:anywhere;}
+  .footer-cols a:hover{text-decoration:underline;text-underline-offset:4px;}
+  .footer-bottom{padding-top:1.8rem;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;font-size:.85rem;color:var(--sage);}
+
+  /* ---------- Scroll reveal ---------- */
+  .js .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease), transform 1s var(--ease);transition-delay:var(--d, 0s);}
+  .js .reveal.in{opacity:1;transform:none;}
+  .js .reveal-img{clip-path:inset(12% 0 0 0 round var(--radius));transition:clip-path 1.3s var(--ease), opacity 1s var(--ease);opacity:0;}
+  .js .reveal-img.in{clip-path:inset(0 0 0 0 round 0);opacity:1;}
+
+  /* ================= Tablet & up ================= */
+  @media (min-width:640px){
+    .wordmark span{display:inline;}
+    .trust ul{grid-template-columns:repeat(4, 1fr);padding-block:2.2rem;}
+    .footer-cols{grid-template-columns:repeat(3, 1fr);}
+    .promises ul{grid-template-columns:1fr 1fr;gap:2.5rem 3rem;}
+  }
+  @media (min-width:1100px){
+    .promises ul{grid-template-columns:repeat(4, 1fr);}
+  }
+  @media (min-width:900px){
+    .hero{min-height:100svh;display:flex;align-items:center;}
+    .hero-grid{grid-template-columns:1.1fr .9fr;}
+    .hero-badge{left:-2.5rem;}
+    .benefit{grid-template-columns:1fr 1fr;gap:clamp(3rem, 7vw, 6rem);}
+    .benefit:nth-of-type(even) .panel{order:-1;}
+    .project{grid-template-columns:1fr 1.15fr;gap:clamp(3rem, 7vw, 6rem);}
+    .story-grid{grid-template-columns:.9fr 1.1fr;gap:clamp(3rem, 8vw, 7rem);}
+    .inquire-card{grid-template-columns:1fr 1.05fr;gap:clamp(3rem, 6vw, 5rem);align-items:start;}
+    .footer-top{grid-template-columns:1fr 1.3fr;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none !important;transition:none !important;}
+    .js .reveal,.js .reveal-img,.js .layer{opacity:1 !important;transform:none !important;clip-path:none !important;}
   }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="tag">Tipolo Design Studio</div>
-    <div class="tagline">Residential Landscape Design Services<br>Serving Metro Vancouver &amp; Fraser Valley</div>
-    <h1>We're under construction</h1>
-    <p>Our website is on its way. In the meantime, send us a quick inquiry below and we'll be happy to help.</p>
+<a class="skip" href="#main">Skip to content</a>
 
-    <form id="inquiry-form" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="eb3e74cb-2a36-4678-8cbb-8c00e4bf12bf">
-      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-
-      <div class="field">
-        <label for="name">Name *</label>
-        <input type="text" id="name" name="name" required autocomplete="name">
-      </div>
-
-      <div class="field">
-        <label for="email">Email *</label>
-        <input type="email" id="email" name="email" required autocomplete="email">
-      </div>
-
-      <div class="field">
-        <label for="phone">Phone number *</label>
-        <input type="tel" id="phone" name="phone" required autocomplete="tel" pattern="^[0-9+\(\)\-\s]{7,20}$" title="Enter a valid phone number (digits, spaces, +, -, ( ) only)">
-      </div>
-
-      <div class="field">
-        <label for="message">Brief description of inquiry *</label>
-        <textarea id="message" name="message" required placeholder="A sentence or two about your project"></textarea>
-      </div>
-
-      <div class="h-captcha" data-captcha="true"></div>
-
-      <button type="submit" id="submit-btn" disabled>Send inquiry</button>
-
-      <p class="form-note" id="captcha-hint">Please complete the verification above to enable sending.</p>
-
-      <div class="status-msg success" id="status-success">Thanks — your inquiry has been sent. We'll be in touch soon.</div>
-      <div class="status-msg error" id="status-error">Something went wrong sending your inquiry. Please try again, or email us directly below.</div>
-    </form>
-
-    <div class="divider"></div>
-    <div class="contact-line">Prefer email? Reach us at <a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a></div>
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="wordmark" href="#top" aria-label="Tipolo Design Studio, back to top"><b>Tipolo</b><span>Design Studio</span></a>
+    <a class="header-link" href="#inquire">Book a consult</a>
   </div>
+</header>
 
-  <script src="https://web3forms.com/client/script.js" async defer></script>
-  <script>
-    const form = document.getElementById('inquiry-form');
-    const submitBtn = document.getElementById('submit-btn');
-    const successMsg = document.getElementById('status-success');
-    const errorMsg = document.getElementById('status-error');
-    const captchaHint = document.getElementById('captcha-hint');
+<main id="main">
 
-    function captchaResponse() {
-      const field = form.querySelector('textarea[name="h-captcha-response"], input[name="h-captcha-response"]');
-      return field ? field.value : '';
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="hero-title" class="eyebrow reveal">Landscape design for Metro Vancouver and Fraser Valley homes</h1>
+        <p class="h1-main reveal" style="--d:.08s">See your new yard <em>before you build it.</em></p>
+        <p class="lede reveal" style="--d:.16s">Tipolo is a landscape design studio in Port Moody. We design backyards, front yards and hillside lots, then show you the result in 3D. You get a clear plan your contractor can price and build, in stages that fit your budget.</p>
+        <div class="reveal" style="--d:.24s">
+          <a class="btn" href="#inquire">Book a design consultation
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <p class="hero-meta">No obligation, no sales pitch.</p>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" style="--d:.2s">
+        <div class="arch-ring" aria-hidden="true"></div>
+        <div class="arch" id="hero-arch">
+          <!-- Illustration placeholder: swap for a project photo (<img> with object-fit:cover) when available -->
+          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of layered garden hills with trees under a soft sun">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#EEE9D8"/><stop offset=".7" stop-color="#E3E2CC"/><stop offset="1" stop-color="#D9DCC6"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="500" fill="url(#sky)"/>
+            <circle class="sun" cx="250" cy="150" r="54" fill="#F5F2E9"/>
+            <path class="layer l1" d="M0 300 C60 250 120 265 180 240 S300 200 400 235 V500 H0Z" fill="#C9CEAE"/>
+            <path class="layer l2" d="M0 330 C80 300 140 315 210 290 S330 275 400 300 V500 H0Z" fill="#A7B08A"/>
+            <g class="layer l3" fill="#7D8A4E">
+              <path d="M0 372 C90 340 170 360 250 338 S360 330 400 345 V500 H0Z"/>
+              <ellipse cx="78" cy="330" rx="20" ry="40"/><rect x="76" y="360" width="4" height="18"/>
+              <ellipse cx="110" cy="342" rx="14" ry="28"/>
+              <ellipse cx="318" cy="318" rx="24" ry="48"/><rect x="316" y="352" width="4" height="16"/>
+            </g>
+            <g class="layer l4" fill="#5C6B2F">
+              <path d="M0 410 C70 390 160 400 230 386 S350 378 400 392 V500 H0Z"/>
+              <circle cx="210" cy="370" r="30"/><circle cx="238" cy="380" r="22"/><rect x="214" y="390" width="4" height="14"/>
+            </g>
+            <g class="layer l5">
+              <path d="M0 450 C100 432 200 446 400 430 V500 H0Z" fill="#3E4A1F"/>
+              <path d="M150 500 C175 470 205 455 260 446 L290 446 C245 458 220 474 205 500Z" fill="#E8E2CF" opacity=".9"/>
+              <g stroke="#242A20" stroke-width="2" stroke-linecap="round" fill="none" opacity=".55">
+                <path d="M40 452 q4 -22 -6 -36"/><path d="M48 452 q2 -26 12 -38"/><path d="M56 452 q-2 -18 -14 -24"/>
+                <path d="M350 440 q4 -22 -6 -36"/><path d="M358 440 q2 -26 12 -38"/><path d="M366 440 q-2 -18 -14 -24"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-badge">
+          <i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 16V8M9 8C9 4.5 6.5 2.5 3 2.5c0 3.5 2.5 5.5 6 5.5zm0 2c0-3 2.2-5 5.5-5 0 3-2.2 5-5.5 5z" fill="none" stroke="#F5F2E9" stroke-width="1.6" stroke-linejoin="round"/></svg></i>
+          <span><b>Made for our weather and slopes</b>Grades, drainage and planting that survives.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST STRIP ============ -->
+    <section class="trust" aria-label="Why homeowners choose Tipolo">
+    <ul class="wrap">
+      <li class="reveal">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 19V9m0 0C11 5 8 3 4 3c0 4 3 6 7 6zm0 3c0-3.5 2.6-5.5 6.5-5.5 0 3.5-2.6 5.5-6.5 5.5z" fill="none" stroke="#5C6B2F" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span><b>7 years</b>in landscape architecture</span>
+      </li>
+      <li class="reveal" style="--d:.08s">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 10.5 11 4l8 6.5V19H3z" fill="none" stroke="#5C6B2F" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 19v-5h4v5" fill="none" stroke="#5C6B2F" stroke-width="1.6"/></svg>
+        <span><b>3D renderings</b>before you build</span>
+      </li>
+      <li class="reveal" style="--d:.16s">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="3.5" y="3.5" width="15" height="15" rx="2" fill="none" stroke="#5C6B2F" stroke-width="1.6"/><path d="M3.5 9h15M9 9v9.5" stroke="#5C6B2F" stroke-width="1.6"/></svg>
+        <span><b>Plans contractors</b>can quote</span>
+      </li>
+      <li class="reveal" style="--d:.24s">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 20s-6.5-6-6.5-10.5a6.5 6.5 0 0 1 13 0C17.5 14 11 20 11 20z" fill="none" stroke="#5C6B2F" stroke-width="1.6"/><circle cx="11" cy="9.5" r="2.3" fill="#5C6B2F"/></svg>
+        <span><b>Based in</b>Port Moody</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ BENEFITS ============ -->
+  <section class="benefits" aria-labelledby="benefits-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow reveal">What you get with Tipolo</p>
+        <h2 id="benefits-title" class="reveal" style="--d:.08s">Most yard projects start with a quote, not a plan.</h2>
+        <p class="lede reveal" style="--d:.16s">Maybe the retaining wall is leaning, the stairs feel unsafe, or the deck has seen better days. Each contractor describes a different project at a different price. A design comes first: a drawing, a 3D view and a list of work that everyone prices the same way.</p>
+      </div>
+
+      <!-- Benefit 1 -->
+      <article class="benefit">
+        <div>
+          <p class="benefit-num reveal">01</p>
+          <h3 class="reveal" style="--d:.06s">See it before you spend.</h3>
+          <p class="reveal" style="--d:.12s">3D renderings show your yard from the views you care about, like the kitchen window, the deck or the street. You decide with your eyes, not your imagination.</p>
+          <ul class="ticks reveal" style="--d:.18s">
+            <li>A site visit and measure-up</li>
+            <li>One clear concept for walls, stairs, patios and planting</li>
+            <li>Renderings from the places you'll actually stand</li>
+          </ul>
+        </div>
+        <div class="panel tall reveal-img" aria-hidden="true">
+          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="500" fill="#D9DCC6"/>
+            <g fill="none" stroke-linecap="round">
+              <g stroke="#5C6B2F" stroke-width="3">
+                <path d="M200 500 C200 380 190 280 150 170"/>
+                <path d="M200 500 C205 390 240 300 290 220"/>
+                <path d="M200 500 C195 420 140 360 80 330"/>
+              </g>
+              <g stroke="#5C6B2F" stroke-width="2.2">
+                <path d="M186 400 q-40 -8 -60 -36"/><path d="M180 350 q-36 -6 -56 -34"/><path d="M172 300 q-32 -4 -48 -30"/><path d="M162 250 q-28 -2 -40 -26"/><path d="M155 210 q-20 0 -30 -20"/>
+                <path d="M192 390 q30 -20 30 -54"/><path d="M178 330 q28 -18 26 -50"/><path d="M166 270 q24 -16 22 -44"/><path d="M158 220 q18 -12 16 -34"/>
+                <path d="M215 400 q36 -4 56 -30"/><path d="M230 350 q34 -2 52 -28"/><path d="M248 300 q28 0 42 -24"/><path d="M265 260 q22 2 34 -18"/>
+                <path d="M210 390 q-10 -36 4 -62"/><path d="M228 340 q-8 -32 8 -56"/><path d="M248 290 q-6 -28 10 -48"/>
+              </g>
+              <g stroke="#3E4A1F" stroke-width="2">
+                <path d="M60 500 q10 -90 -30 -160"/><path d="M70 500 q6 -100 40 -170"/><path d="M80 500 q0 -70 -10 -120"/>
+                <path d="M330 500 q10 -90 -20 -150"/><path d="M340 500 q4 -110 40 -180"/><path d="M350 500 q-6 -60 -30 -100"/>
+              </g>
+            </g>
+            <g fill="#F5F2E9" stroke="#5C6B2F" stroke-width="1.5">
+              <circle cx="110" cy="335" r="7"/><circle cx="380" cy="320" r="6"/><circle cx="30" cy="338" r="6"/>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Benefit 2 -->
+      <article class="benefit">
+        <div>
+          <p class="benefit-num reveal">02</p>
+          <h3 class="reveal" style="--d:.06s">Quotes you can compare.</h3>
+          <p class="reveal" style="--d:.12s">One clear plan means every contractor prices the same project. No more apples-to-oranges quotes, and fewer surprises once work starts.</p>
+          <ul class="ticks reveal" style="--d:.18s">
+            <li>A plan and presentation you can hand to any contractor</li>
+            <li>You own the design once it's paid for</li>
+            <li>Or we introduce a contractor we've worked with</li>
+          </ul>
+        </div>
+        <div class="panel reveal-img" aria-hidden="true">
+          <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+            <rect width="500" height="400" fill="#F5F2E9"/>
+            <g stroke="#DCD7C9" stroke-width="1">
+              <path d="M0 40H500M0 80H500M0 120H500M0 160H500M0 200H500M0 240H500M0 280H500M0 320H500M0 360H500"/>
+              <path d="M40 0V400M80 0V400M120 0V400M160 0V400M200 0V400M240 0V400M280 0V400M320 0V400M360 0V400M400 0V400M440 0V400M480 0V400"/>
+            </g>
+            <rect x="80" y="80" width="240" height="160" fill="#ECE7D9" stroke="#242A20" stroke-width="2"/>
+            <g stroke="#A7B08A" stroke-width="1.2">
+              <path d="M80 120H320M80 160H320M80 200H320"/>
+              <path d="M140 80V120M200 80V120M260 80V120M110 120V160M170 120V160M230 120V160M290 120V160M140 160V200M200 160V200M260 160V200M110 200V240M170 200V240M230 200V240M290 200V240"/>
+            </g>
+            <circle cx="390" cy="160" r="46" fill="#A7B08A" fill-opacity=".5" stroke="#5C6B2F" stroke-width="2"/>
+            <circle cx="390" cy="160" r="3" fill="#3E4A1F"/>
+            <path d="M80 240 C120 300 200 320 300 330 L440 330" fill="none" stroke="#5C6B2F" stroke-width="18" stroke-opacity=".22" stroke-linecap="round"/>
+            <g stroke="#5C6B2F" stroke-width="1.5" fill="none">
+              <path d="M80 60H320M80 54v12M320 54v12"/>
+              <path d="M60 80V240M54 80h12M54 240h12"/>
+            </g>
+            <g font-family="Fredoka, sans-serif" font-size="13" fill="#5C6B2F">
+              <text x="185" y="52">6.0 m</text>
+              <text x="28" y="165" transform="rotate(-90 40 160)">4.0 m</text>
+              <text x="356" y="230">Shade tree</text>
+              <text x="140" y="360">Gravel path</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Benefit 3 -->
+      <article class="benefit">
+        <div>
+          <p class="benefit-num reveal">03</p>
+          <h3 class="reveal" style="--d:.06s">Build it in stages.</h3>
+          <p class="reveal" style="--d:.12s">Not ready for everything at once? We split the plan into phases, starting with what matters most, like safety or drainage, so you can build when the budget allows.</p>
+          <ul class="ticks reveal" style="--d:.18s">
+            <li>Failing walls, unsafe stairs and drainage first</li>
+            <li>Each phase stands on its own, never half-finished</li>
+            <li>Planned for our rain, steep lots and tight side yards</li>
+          </ul>
+        </div>
+        <div class="panel reveal-img" aria-hidden="true">
+          <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+            <rect width="500" height="400" fill="#ECE7D9"/>
+            <g fill="none" stroke="#A7B08A" stroke-width="1.4">
+              <path d="M-20 300 C80 260 160 330 260 290 S420 250 520 280"/>
+              <path d="M-20 260 C90 220 170 290 270 250 S420 210 520 240"/>
+              <path d="M-20 220 C100 180 180 250 280 210 S420 170 520 200"/>
+              <path d="M-20 180 C110 140 190 210 290 170 S420 130 520 160"/>
+              <path d="M-20 140 C120 100 200 170 300 130 S420 90 520 120"/>
+            </g>
+            <rect x="150" y="150" width="140" height="100" rx="6" fill="#F5F2E9" stroke="#5C6B2F" stroke-width="2"/>
+            <path d="M150 250 h140 v40 h-140z" fill="#D9DCC6" stroke="#5C6B2F" stroke-width="2"/>
+            <path d="M220 290 C230 320 250 340 300 360" fill="none" stroke="#5C6B2F" stroke-width="10" stroke-linecap="round" opacity=".25"/>
+            <g fill="#7D8A4E" fill-opacity=".85" stroke="#3E4A1F" stroke-width="1.5">
+              <circle cx="90" cy="110" r="34"/><circle cx="370" cy="100" r="26"/><circle cx="400" cy="300" r="40"/><circle cx="80" cy="310" r="22"/><circle cx="120" cy="340" r="14"/>
+            </g>
+            <g fill="#3E4A1F"><circle cx="90" cy="110" r="3"/><circle cx="370" cy="100" r="3"/><circle cx="400" cy="300" r="3"/></g>
+            <g font-family="Fredoka, sans-serif" font-size="15" font-weight="500" text-anchor="middle">
+              <circle cx="220" cy="320" r="17" fill="#242A20"/><text x="220" y="325" fill="#F5F2E9">1</text>
+              <circle cx="400" cy="230" r="17" fill="#5C6B2F"/><text x="400" y="235" fill="#F5F2E9">2</text>
+              <circle cx="60" cy="200" r="17" fill="#A7B08A"/><text x="60" y="205" fill="#242A20">3</text>
+            </g>
+            <g transform="translate(440 50)" stroke="#242A20" stroke-width="1.6" fill="none">
+              <circle r="18"/><path d="M0 -12 L5 6 L0 2 L-5 6Z" fill="#242A20"/>
+            </g>
+          </svg>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIAL ============ -->
+  <section class="testimonial" id="work" aria-labelledby="testimonial-title">
+    <svg class="leaf a" viewBox="0 0 100 160" aria-hidden="true"><path d="M50 160V20M50 20C20 40 8 80 50 120C92 80 80 40 50 20Z" fill="currentColor"/></svg>
+    <svg class="leaf b" viewBox="0 0 100 160" aria-hidden="true"><path d="M50 160V20M50 20C20 40 8 80 50 120C92 80 80 40 50 20Z" fill="currentColor"/></svg>
+    <div class="wrap">
+      <!-- TESTIMONIAL: hidden until a real client quote exists. To publish:
+           paste the quote and name below, then delete the `hidden` attribute. -->
+      <figure class="quote reveal" hidden>
+        <p class="eyebrow">Kind words</p>
+        <svg class="quote-mark" viewBox="0 0 54 54" aria-hidden="true"><path d="M8 40c0-10 4-19 14-24l2 4c-6 3-8 8-8 12h8v12H8zm22 0c0-10 4-19 14-24l2 4c-6 3-8 8-8 12h8v12H30z" fill="currentColor"/></svg>
+        <blockquote><p>CLIENT QUOTE</p></blockquote>
+        <figcaption><b>CLIENT NAME</b>Neighbourhood, City</figcaption>
+      </figure>
+
+      <!-- Proof shown until testimonials exist: the Axford Bay project -->
+      <article class="project">
+        <div class="project-copy">
+          <p class="eyebrow reveal" id="testimonial-title">Recent work</p>
+          <h2 class="reveal" style="--d:.08s">Axford Bay Residence, Port&nbsp;Moody</h2>
+          <p class="reveal" style="--d:.14s">A hillside home with a 29.5&nbsp;ft grade change, failing retaining walls and unsafe stairs. One concept, 3D renderings and a three-phase build plan, prepared with Stone Bear Hardscapes.</p>
+          <dl class="facts reveal" style="--d:.2s">
+            <div><dt>Grade change</dt><dd>29.5 ft</dd></div>
+            <div><dt>Build plan</dt><dd>3 phases</dd></div>
+            <div><dt>Delivered</dt><dd>Concept + 3D</dd></div>
+          </dl>
+        </div>
+        <div class="project-art reveal-img" aria-hidden="true">
+          <!-- Swap for an Axford Bay rendering once Jim confirms it can be shown -->
+          <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+            <rect width="500" height="400" fill="#2F3628"/>
+            <g fill="none" stroke="#A7B08A" stroke-width="1.2" stroke-opacity=".35">
+              <path d="M0 330 L500 120"/><path d="M0 360 L500 150"/><path d="M0 390 L500 180"/>
+            </g>
+            <path d="M0 400 V300 h90 v-30 h80 v-34 h90 v-36 h90 v-34 h150 V400Z" fill="#3E4A1F"/>
+            <path d="M0 300 h90 v-30 h80 v-34 h90 v-36 h90 v-34 h150" fill="none" stroke="#D9DCC6" stroke-width="2.5"/>
+            <g stroke="#F5F2E9" stroke-width="2" stroke-opacity=".8">
+              <path d="M150 270v-34M160 270v-34"/><path d="M240 236v-36M250 236v-36"/><path d="M330 200v-36M340 200v-36"/>
+            </g>
+            <g fill="#A7B08A"><circle cx="40" cy="280" r="20"/><circle cx="210" cy="215" r="16"/><circle cx="300" cy="180" r="18"/></g>
+            <rect x="380" y="70" width="110" height="96" fill="#F5F2E9" fill-opacity=".9"/>
+            <path d="M372 74 L435 30 L498 74" fill="none" stroke="#F5F2E9" stroke-width="3"/>
+            <g font-family="Fredoka, sans-serif" font-size="14" font-weight="500" text-anchor="middle">
+              <circle cx="60" cy="350" r="15" fill="#F5F2E9"/><text x="60" y="355" fill="#242A20">1</text>
+              <circle cx="210" cy="300" r="15" fill="#A7B08A"/><text x="210" y="305" fill="#242A20">2</text>
+              <circle cx="360" cy="260" r="15" fill="#5C6B2F" stroke="#D9DCC6"/><text x="360" y="265" fill="#F5F2E9">3</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <div class="promises">
+        <h2 class="promises-title reveal">What you can count on</h2>
+        <ul>
+          <li class="reveal"><b>A fixed fee, agreed before we start.</b>No hourly surprises.</li>
+          <li class="reveal" style="--d:.08s"><b>One designer, start to finish.</b>The person you talk to is the person who draws your plan.</li>
+          <li class="reveal" style="--d:.16s"><b>Straight answers about scope.</b>If you need an engineer or a stamped drawing, you'll hear it in the first meeting.</li>
+          <li class="reveal" style="--d:.24s"><b>The design is yours.</b>Once it's paid for, take it to any contractor you like.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section class="story" aria-labelledby="story-title">
+    <div class="wrap story-grid">
+      <div class="story-art reveal">
+        <div class="panel" aria-hidden="true">
+          <!-- Swap for a photo of Jim, ideally on a site, when available -->
+          <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="400" fill="#5C6B2F"/>
+            <circle cx="200" cy="200" r="150" fill="none" stroke="#A7B08A" stroke-opacity=".35" stroke-width="1.5"/>
+            <circle cx="200" cy="200" r="110" fill="none" stroke="#A7B08A" stroke-opacity=".35" stroke-width="1.5"/>
+            <g fill="none" stroke="#F5F2E9" stroke-width="3" stroke-linecap="round">
+              <path d="M200 330V120"/>
+              <path d="M200 160C170 140 150 110 150 80c30 6 50 36 50 80z" fill="#A7B08A" fill-opacity=".5"/>
+              <path d="M200 210c30 -20 50 -50 50 -80c-30 6 -50 36 -50 80z" fill="#A7B08A" fill-opacity=".5"/>
+              <path d="M200 260c-30 -20 -56 -46 -56 -76c30 6 56 32 56 76z" fill="#A7B08A" fill-opacity=".5"/>
+              <path d="M120 330h160"/>
+            </g>
+          </svg>
+        </div>
+        <svg class="stamp" viewBox="0 0 140 140" aria-hidden="true">
+          <defs><path id="circ" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1 -104 0"/></defs>
+          <circle cx="70" cy="70" r="68" fill="#F5F2E9"/>
+          <text font-family="Fredoka, sans-serif" font-size="11.5" letter-spacing="2.4" fill="currentColor"><textPath href="#circ" textLength="322" lengthAdjust="spacing">TIPOLO · DESIGN STUDIO · PORT MOODY ·</textPath></text>
+          <path d="M70 86V58m0 0c-8 0-14-6-14-14 8 0 14 6 14 14zm0 10c0-8 6-14 14-14 0 8-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow reveal">Our story</p>
+        <h2 id="story-title" class="reveal" style="--d:.08s">Hi, I'm Jim.</h2>
+        <p class="reveal" style="--d:.14s">I've spent about 7 years in landscape architecture, mostly designing courtyards, rooftops and shared spaces for apartment buildings across Metro Vancouver. I started Tipolo in Port Moody because I kept meeting homeowners who wanted the same care for their own backyard, and couldn't find it.</p>
+        <p class="reveal" style="--d:.2s">I'm the person you talk to, the person who visits your site and the person who draws your plan. I'll be straight with you about what your budget can do, and about what your yard actually needs first.</p>
+        <p class="signoff reveal" style="--d:.26s"><b>Jim Dema-ala</b>B.A., B.EnD., BCSLA Intern · Principal Designer, Tipolo Design Studio</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INQUIRY (CTA destination) ============ -->
+  <section class="inquire" id="inquire" aria-labelledby="inquire-title">
+    <div class="wrap">
+      <div class="inquire-card reveal">
+        <div>
+          <p class="eyebrow">Three steps from idea to plan</p>
+          <h2 id="inquire-title">Let's talk about your yard.</h2>
+          <p class="lede">Tell us a little about your space and what's bugging you about it. A few details help us come to the first call ready. It takes about a minute.</p>
+          <ol class="steps">
+            <li><span><b>Talk</b>A short call about your yard, your budget and how you want to use the space.</span></li>
+            <li><span><b>Visit and design</b>We measure the site, then draw one clear concept with 3D renderings, usually within about 3 weeks.</span></li>
+            <li><span><b>Review and build</b>One review meeting. You leave with a plan you can hand to any contractor, or we connect you with one we trust.</span></li>
+          </ol>
+          <p class="contact-line">Prefer email? Reach us at <a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a></p>
+        </div>
+
+        <div>
+          <noscript><p class="lede">Our inquiry form needs JavaScript. Please email us at <a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a> instead.</p></noscript>
+
+          <form id="inquiry-form" aria-label="Project inquiry" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="eb3e74cb-2a36-4678-8cbb-8c00e4bf12bf">
+            <input type="hidden" name="subject" value="New inquiry from tipolo.ca">
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="field">
+              <label for="name">Your name *</label>
+              <input type="text" id="name" name="name" required autocomplete="name">
+            </div>
+
+            <div class="field">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="We'll reply here">
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone *</label>
+              <input type="tel" id="phone" name="phone" required autocomplete="tel" pattern="^[0-9+\(\)\-\s]{7,20}$" title="Enter a valid phone number (digits, spaces, +, -, ( ) only)" placeholder="For a quick call to set up a time">
+            </div>
+
+            <div class="field">
+              <label for="message">What would you like to change? *</label>
+              <textarea id="message" name="message" required placeholder="e.g. Our back slope is hard to use, the retaining wall is leaning, and we'd like a patio for summer."></textarea>
+            </div>
+
+            <div class="h-captcha" data-captcha="true"></div>
+
+            <button type="submit" class="btn" id="submit-btn" disabled>Send my inquiry</button>
+
+            <p class="form-note" id="captcha-hint" aria-live="polite">Please tick the box above so we know you're a person.</p>
+            <p class="form-note">No obligation. We only use your details to reply to you.</p>
+
+            <div class="status-msg success" id="status-success" role="status">Thanks, your inquiry is in. Jim will be in touch soon to set up a time to talk.</div>
+            <div class="status-msg error" id="status-error" role="alert">Something went wrong and your message didn't send. Please try again, or email hello@tipolo.ca directly.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="wordmark" href="#top"><b>Tipolo</b><span>Design Studio</span></a>
+        <p class="footer-tag">Residential landscape design and 3D renderings. Based in Port Moody, serving Metro Vancouver and the Fraser Valley.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#benefits-title">What you get</a></li>
+            <li><a href="#work">Recent work</a></li>
+            <li><a href="#story-title">About Jim</a></li>
+            <li><a href="#inquire">Book a consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Service area</h4>
+          <ul>
+            <li>Metro Vancouver</li>
+            <li>Fraser Valley</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> Tipolo Design Studio</span>
+      <span>Designed on the West Coast</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script>
+  /* ---------- Header + reveal animations ---------- */
+  (function () {
+    var header = document.querySelector('.site-header');
+    function onScroll() { header.classList.toggle('scrolled', window.scrollY > 12); }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    var arch = document.getElementById('hero-arch');
+    requestAnimationFrame(function () { setTimeout(function () { arch.classList.add('loaded'); }, 150); });
+
+    var items = document.querySelectorAll('.reveal, .reveal-img');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
     }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
 
-    let sending = false;
-    function refreshCaptchaState() {
-      if (sending) return;
-      const solved = captchaResponse().length > 0;
-      submitBtn.disabled = !solved;
-      captchaHint.style.display = solved ? 'none' : 'block';
+  /* ---------- Inquiry form (Web3Forms + hCaptcha) ---------- */
+  const form = document.getElementById('inquiry-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const successMsg = document.getElementById('status-success');
+  const errorMsg = document.getElementById('status-error');
+  const captchaHint = document.getElementById('captcha-hint');
+
+  function captchaResponse() {
+    const field = form.querySelector('textarea[name="h-captcha-response"], input[name="h-captcha-response"]');
+    return field ? field.value : '';
+  }
+
+  let sending = false;
+  function refreshCaptchaState() {
+    if (sending) return;
+    const solved = captchaResponse().length > 0;
+    submitBtn.disabled = !solved;
+    captchaHint.style.display = solved ? 'none' : 'block';
+  }
+  setInterval(refreshCaptchaState, 400);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
     }
-    setInterval(refreshCaptchaState, 400);
+    if (!captchaResponse()) {
+      refreshCaptchaState();
+      return;
+    }
+    successMsg.style.display = 'none';
+    errorMsg.style.display = 'none';
+    sending = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-      if (!captchaResponse()) {
-        refreshCaptchaState();
-        return;
-      }
-      successMsg.style.display = 'none';
-      errorMsg.style.display = 'none';
-      sending = true;
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending…';
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+    payload.access_key = form.access_key.value;
 
-      const formData = new FormData(form);
-      const payload = Object.fromEntries(formData.entries());
-      payload.access_key = form.access_key.value;
-
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload)
-      })
-        .then((res) => res.json())
-        .then((json) => {
-          if (json.success) {
-            form.reset();
-            if (window.hcaptcha) { window.hcaptcha.reset(); }
-            successMsg.style.display = 'block';
-          } else {
-            errorMsg.style.display = 'block';
-          }
-        })
-        .catch(() => {
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then((res) => res.json())
+      .then((json) => {
+        if (json.success) {
+          form.reset();
+          if (window.hcaptcha) { window.hcaptcha.reset(); }
+          successMsg.style.display = 'block';
+        } else {
           errorMsg.style.display = 'block';
-        })
-        .finally(() => {
-          sending = false;
-          submitBtn.textContent = 'Send inquiry';
-          refreshCaptchaState();
-        });
-    });
-  </script>
+        }
+      })
+      .catch(() => {
+        errorMsg.style.display = 'block';
+      })
+      .finally(() => {
+        sending = false;
+        submitBtn.textContent = 'Send my inquiry';
+        refreshCaptchaState();
+      });
+  });
+</script>
 </body>
 </html>
