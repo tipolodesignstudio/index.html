@@ -1,4 +1,4 @@
-// Tipolo inner pages: mobile nav, header border on scroll, reveal-on-scroll.
+// Tipolo, every page: mobile nav, header border on scroll, reveal-on-scroll.
 (function () {
   document.documentElement.classList.remove('no-js');
 
@@ -10,6 +10,9 @@
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) { nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); }
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) {
@@ -40,4 +43,9 @@
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   items.forEach(function (el) { io.observe(el); });
+
+  /* failsafe: if the observer never fires (some previews, crawlers, print), show everything */
+  function revealAll() { items.forEach(function (el) { el.classList.add('is-in'); }); }
+  window.addEventListener('beforeprint', revealAll);
+  setTimeout(function () { if (items.length && !document.querySelector('.reveal.is-in')) revealAll(); }, 2500);
 })();
