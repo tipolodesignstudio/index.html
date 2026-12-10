@@ -3,10 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tipolo Design Studio — Under Construction</title>
+<title>Tipolo Design Studio | Residential Landscape Design, Metro Vancouver &amp; Fraser Valley</title>
+<meta name="description" content="Tipolo Design Studio offers residential landscape design services across Metro Vancouver and the Fraser Valley. Our full website is on its way. Send us an inquiry today.">
+<link rel="canonical" href="https://www.tipolo.ca/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F5F2E9">
+<meta name="format-detection" content="telephone=no">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tipolo Design Studio">
+<meta property="og:title" content="Tipolo Design Studio | Residential Landscape Design">
+<meta property="og:description" content="Residential landscape design services serving Metro Vancouver and the Fraser Valley.">
+<meta property="og:url" content="https://www.tipolo.ca/">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tipolo Design Studio | Residential Landscape Design">
+<meta name="twitter:description" content="Residential landscape design services serving Metro Vancouver and the Fraser Valley.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Tipolo Design Studio",
+  "description": "Residential landscape design services",
+  "url": "https://www.tipolo.ca/",
+  "email": "hello@tipolo.ca",
+  "areaServed": [
+    { "@type": "Place", "name": "Metro Vancouver, BC" },
+    { "@type": "Place", "name": "Fraser Valley, BC" }
+  ]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap">
+<link rel="preconnect" href="https://api.web3forms.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&display=swap">
 <style>
   *{box-sizing:border-box;margin:0;padding:0;}
   body{
@@ -41,7 +73,7 @@
     margin-bottom:28px;
     line-height:1.5;
   }
-  h1{
+  .headline{
     font-size:18px;
     font-weight:500;
     letter-spacing:-0.005em;
@@ -63,6 +95,12 @@
   a:hover{
     color:#3E4A1F;
   }
+  a:focus-visible,
+  button:focus-visible{
+    outline:3px solid #5C6B2F;
+    outline-offset:3px;
+    border-radius:4px;
+  }
   form{
     text-align:left;
     margin-top:8px;
@@ -83,20 +121,21 @@
   textarea{
     width:100%;
     font-family:inherit;
-    font-size:15px;
+    font-size:16px; /* 16px+ stops iOS Safari zooming in on focus */
     color:#242A20;
     background:#FFFFFF;
     border:1px solid #D8D3C4;
     border-radius:8px;
     padding:11px 12px;
     outline:none;
-    transition:border-color 0.15s ease;
+    transition:border-color 0.15s ease, box-shadow 0.15s ease;
   }
   input[type="text"]:focus,
   input[type="email"]:focus,
   input[type="tel"]:focus,
   textarea:focus{
     border-color:#5C6B2F;
+    box-shadow:0 0 0 3px rgba(92,107,47,0.25);
   }
   textarea{
     min-height:96px;
@@ -129,7 +168,7 @@
   }
   .form-note{
     font-size:12px;
-    color:#7C8A6B;
+    color:#667359;
     margin-top:12px;
     margin-bottom:0;
     line-height:1.5;
@@ -159,19 +198,27 @@
   .contact-line{
     font-size:14px;
     color:#565C4E;
+    line-height:normal;
+    margin-bottom:0;
+    overflow-wrap:anywhere;
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
   }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="tag">Tipolo Design Studio</div>
-    <div class="tagline">Residential Landscape Design Services<br>Serving Metro Vancouver &amp; Fraser Valley</div>
-    <h1>We're under construction</h1>
+  <main class="card">
+    <h1 class="tag">Tipolo Design Studio</h1>
+    <p class="tagline">Residential Landscape Design Services<br>Serving Metro Vancouver &amp; Fraser Valley</p>
+    <h2 class="headline">We're under construction</h2>
     <p>Our website is on its way. In the meantime, send us a quick inquiry below and we'll be happy to help.</p>
 
-    <form id="inquiry-form" action="https://api.web3forms.com/submit" method="POST">
+    <noscript><p>Our inquiry form needs JavaScript. Please email us at <a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a> instead.</p></noscript>
+
+    <form id="inquiry-form" aria-label="Project inquiry" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="eb3e74cb-2a36-4678-8cbb-8c00e4bf12bf">
-      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <div class="field">
         <label for="name">Name *</label>
@@ -197,15 +244,15 @@
 
       <button type="submit" id="submit-btn" disabled>Send inquiry</button>
 
-      <p class="form-note" id="captcha-hint">Please complete the verification above to enable sending.</p>
+      <p class="form-note" id="captcha-hint" aria-live="polite">Please complete the verification above to enable sending.</p>
 
-      <div class="status-msg success" id="status-success">Thanks — your inquiry has been sent. We'll be in touch soon.</div>
-      <div class="status-msg error" id="status-error">Something went wrong sending your inquiry. Please try again, or email us directly below.</div>
+      <div class="status-msg success" id="status-success" role="status">Thanks — your inquiry has been sent. We'll be in touch soon.</div>
+      <div class="status-msg error" id="status-error" role="alert">Something went wrong sending your inquiry. Please try again, or email us directly below.</div>
     </form>
 
     <div class="divider"></div>
-    <div class="contact-line">Prefer email? Reach us at <a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a></div>
-  </div>
+    <p class="contact-line">Prefer email? Reach us at <a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a></p>
+  </main>
 
   <script src="https://web3forms.com/client/script.js" async defer></script>
   <script>
