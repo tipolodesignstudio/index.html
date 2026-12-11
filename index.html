@@ -3,171 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tipolo Design Studio — Under Construction</title>
+<title>Tipolo Design Studio | Multimedia Design</title>
+<meta name="description" content="Tipolo Design Studio, multimedia design in Port Moody, BC. Our website is on its way. Send us an inquiry.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
 <style>
+  :root{
+    --cream:#F5F2E9; --line:#D8D3C4; --olive:#5C6B2F; --olive-deep:#3E4A1F;
+    --dark:#242A20; --muted:#4F5646; --broom:#D9B44A;
+    --on-dark:#F5F2E9; --on-dark-muted:#C9CDB8;
+    --s3:16px; --s4:24px; --s5:32px; --s7:64px; --s8:96px;
+    --gutter:clamp(20px, 4vw, 48px);
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
   *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
   body{
     min-height:100vh;
     display:flex;
-    align-items:center;
-    justify-content:center;
-    background:#F5F2E9;
-    color:#242A20;
-    font-family:'Fredoka', ui-rounded, "Segoe UI", system-ui, sans-serif;
-    text-align:center;
-    padding:24px;
+    flex-direction:column;
+    background:var(--cream);
+    color:var(--dark);
+    font-family:'Roboto', "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing:antialiased;
   }
-  .card{
-    max-width:460px;
-    width:100%;
-    padding:40px 0;
-  }
-  .tag{
-    font-size:34px;
-    letter-spacing:0.02em;
-    text-transform:uppercase;
-    color:#242A20;
-    margin-bottom:14px;
-    font-weight:700;
-    line-height:1.2;
-  }
-  .tagline{
-    font-size:14px;
-    color:#565C4E;
-    letter-spacing:0.01em;
-    margin-bottom:28px;
-    line-height:1.5;
-  }
-  h1{
-    font-size:18px;
-    font-weight:500;
-    letter-spacing:-0.005em;
-    color:#565C4E;
-    margin-bottom:16px;
-  }
-  p{
-    font-size:16px;
-    color:#565C4E;
-    line-height:1.6;
-    margin-bottom:28px;
-  }
-  a{
-    color:#5C6B2F;
-    font-weight:600;
-    text-decoration:none;
-    border-bottom:2px solid #5C6B2F;
-  }
-  a:hover{
-    color:#3E4A1F;
-  }
-  form{
-    text-align:left;
-    margin-top:8px;
-  }
-  .field{
-    margin-bottom:16px;
-  }
-  label{
-    display:block;
-    font-size:13px;
-    font-weight:600;
-    color:#242A20;
-    margin-bottom:6px;
-  }
-  input[type="text"],
-  input[type="email"],
-  input[type="tel"],
-  textarea{
-    width:100%;
-    font-family:inherit;
-    font-size:15px;
-    color:#242A20;
-    background:#FFFFFF;
-    border:1px solid #D8D3C4;
-    border-radius:8px;
-    padding:11px 12px;
-    outline:none;
-    transition:border-color 0.15s ease;
-  }
-  input[type="text"]:focus,
-  input[type="email"]:focus,
-  input[type="tel"]:focus,
-  textarea:focus{
-    border-color:#5C6B2F;
-  }
-  textarea{
-    min-height:96px;
-    resize:vertical;
-  }
-  .h-captcha{
-    margin-bottom:16px;
+  :focus-visible{outline:2px solid var(--olive);outline-offset:3px;}
+  main{
+    flex:1;
     display:flex;
     justify-content:center;
+    padding:clamp(48px, 9vw, 112px) var(--gutter) clamp(64px, 9vw, 120px);
   }
+  .card{max-width:480px;width:100%;}
+  .intro{text-align:center;margin-bottom:var(--s5);}
+  .logo{display:block;width:min(260px, 72%);height:auto;margin:0 auto 20px;}
+  .tagline{
+    font-size:15px;
+    font-weight:400;
+    color:var(--muted);
+    letter-spacing:.01em;
+    margin-bottom:var(--s5);
+  }
+  h1{
+    font-size:clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+    font-weight:500;
+    letter-spacing:-.025em;
+    line-height:1.1;
+    color:var(--dark);
+    margin-bottom:12px;
+  }
+  .intro p{font-size:17px;color:var(--muted);line-height:1.6;}
+  .field{margin-bottom:var(--s3);}
+  label{display:block;font-size:14px;font-weight:500;color:var(--dark);margin-bottom:6px;}
+  input[type="text"],input[type="email"],input[type="tel"],textarea{
+    width:100%;
+    font-family:inherit;
+    font-size:16px;
+    color:var(--dark);
+    background:#fff;
+    border:1px solid #938D79;
+    border-radius:4px;
+    padding:12px 13px;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input:focus,textarea:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 3px rgba(92,107,47,.18);}
+  textarea{min-height:112px;resize:vertical;}
+  .h-captcha{margin:var(--s4) 0 var(--s3);display:flex;justify-content:center;}
   button[type="submit"]{
     width:100%;
     font-family:inherit;
-    font-size:15px;
-    font-weight:600;
-    color:#F5F2E9;
-    background:#5C6B2F;
+    font-size:16px;
+    font-weight:500;
+    color:var(--cream);
+    background:var(--dark);
     border:none;
-    border-radius:8px;
-    padding:13px 12px;
+    border-radius:4px;
+    padding:15px 12px;
     cursor:pointer;
-    transition:background 0.15s ease;
+    transition:background .15s ease;
   }
-  button[type="submit"]:hover{
-    background:#3E4A1F;
-  }
-  button[type="submit"]:disabled{
-    opacity:0.6;
-    cursor:not-allowed;
-  }
-  .form-note{
-    font-size:12px;
-    color:#7C8A6B;
-    margin-top:12px;
-    margin-bottom:0;
-    line-height:1.5;
-  }
-  .status-msg{
-    display:none;
-    font-size:14px;
-    line-height:1.6;
-    padding:14px 16px;
-    border-radius:8px;
-    margin-top:16px;
-    text-align:left;
-  }
-  .status-msg.success{
-    background:#E7EDE0;
-    color:#3F4B33;
-  }
-  .status-msg.error{
-    background:#F5E3DC;
-    color:#7A3F1D;
-  }
-  .divider{
-    height:1px;
-    background:#DCD7C9;
-    margin:32px 0;
-  }
-  .contact-line{
-    font-size:14px;
-    color:#565C4E;
-  }
+  button[type="submit"]:hover{background:var(--olive-deep);}
+  button[type="submit"]:disabled{opacity:.55;cursor:not-allowed;}
+  .form-note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5;text-align:center;}
+  .status-msg{display:none;font-size:15px;line-height:1.6;padding:14px 16px;border-radius:4px;margin-top:var(--s3);}
+  .status-msg.success{background:#E7EDE0;color:#3F4B33;}
+  .status-msg.error{background:#F5E3DC;color:#7A3F1D;}
+
+  /* footer: same as the studio site */
+  .site-footer{background:var(--dark);color:var(--on-dark-muted);padding:var(--s8) 0 var(--s5);font-size:15px;}
+  .site-footer .wrap{max-width:1320px;margin:0 auto;padding:0 var(--gutter);}
+  .site-footer a{color:var(--on-dark);text-decoration:none;}
+  .site-footer a:hover{text-decoration:underline;text-underline-offset:4px;}
+  .site-footer :focus-visible{outline-color:var(--broom);}
+  .footer-cta{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);padding-bottom:var(--s7);margin-bottom:var(--s7);border-bottom:1px solid rgba(245,242,233,.14);font-size:clamp(2rem, .9rem + 5.4vw, 7rem);font-weight:500;line-height:.95;letter-spacing:-.045em;overflow-wrap:anywhere;}
+  .site-footer a.footer-cta,.site-footer a.footer-cta:hover{color:var(--on-dark);text-decoration:none;}
+  .footer-cta-label{display:block;font-size:15px;letter-spacing:0;font-weight:400;color:var(--on-dark-muted);margin-bottom:var(--s3);}
+  .footer-cta .arrow{color:var(--broom);transition:transform .45s var(--ease);}
+  .footer-cta:hover .arrow{transform:translateX(12px);}
+  .site-footer .brand-img{height:36px;width:auto;display:block;}
+  .site-footer .cols{display:grid;gap:var(--s5);}
+  @media (min-width:760px){.site-footer .cols{grid-template-columns:8fr 4fr;}}
+  @media (min-width:1000px){.site-footer .cols{grid-template-columns:9fr 3fr;}}
+  .site-footer h2{font-size:15px;color:var(--on-dark-muted);font-weight:400;margin-bottom:var(--s3);}
+  .site-footer ul{list-style:none;display:grid;gap:8px;}
+  .site-footer .legal{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid rgba(245,242,233,.14);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s3);color:#B9B8AA;font-size:13px;}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
 </style>
 </head>
 <body>
+<main>
   <div class="card">
-    <div class="tag">Tipolo Design Studio</div>
-    <div class="tagline">Branding, Websites &amp; 3D Printing<br>Serving Metro Vancouver</div>
-    <h1>We're under construction</h1>
-    <p>Our website is on its way. In the meantime, send us a quick inquiry below and we'll be happy to help.</p>
+    <div class="intro">
+      <img class="logo" src="/assets/tipolo-logo.png" alt="Tipolo Design Studio" width="759" height="247">
+      <div class="tagline">Multimedia Design</div>
+      <h1>We're under construction</h1>
+      <p>Our website is on its way. In the meantime, send us a quick inquiry below and we'll be happy to help.</p>
+    </div>
 
     <form id="inquiry-form" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="eb3e74cb-2a36-4678-8cbb-8c00e4bf12bf">
@@ -199,13 +151,35 @@
 
       <p class="form-note" id="captcha-hint">Please complete the verification above to enable sending.</p>
 
-      <div class="status-msg success" id="status-success">Thanks — your inquiry has been sent. We'll be in touch soon.</div>
-      <div class="status-msg error" id="status-error">Something went wrong sending your inquiry. Please try again, or email us directly below.</div>
+      <div class="status-msg success" id="status-success">Thanks, your inquiry has been sent. We'll be in touch soon.</div>
+      <div class="status-msg error" id="status-error">Something went wrong sending your inquiry. Please try again, or email us at hello@tipolo.ca.</div>
     </form>
 
-    <div class="divider"></div>
-    <div class="contact-line">Prefer email? Reach us at <a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a></div>
   </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="footer-cta" href="mailto:hello@tipolo.ca"><span><span class="footer-cta-label">Say hello</span>hello@tipolo.ca</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <div class="cols">
+      <div>
+        <img class="brand-img" src="/assets/tipolo-logo-cream.png" alt="Tipolo Design Studio" width="759" height="247">
+        <p style="margin-top:16px;max-width:38ch;">Multimedia design for small businesses and makers. Based in Port Moody, BC.</p>
+      </div>
+      <div>
+        <h2>Get in touch</h2>
+        <ul>
+          <li><a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a></li>
+          <li><a href="https://www.instagram.com/tipolodesignstudio/" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Tipolo Design Studio, Port Moody, BC</span>
+      <span>Multimedia design in Port Moody, BC</span>
+    </div>
+  </div>
+</footer>
 
   <script src="https://web3forms.com/client/script.js" async defer></script>
   <script>

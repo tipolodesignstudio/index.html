@@ -26,6 +26,7 @@ tar -cf - \
 
 # Fail the deploy rather than publish an empty or broken site.
 test -f _site/index.html
+test -f _site/assets/tipolo-logo.png
 test ! -e _site/.github
 test ! -e _site/functions
 
