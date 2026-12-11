@@ -1,435 +1,278 @@
 <!DOCTYPE html>
-<html lang="en-CA" class="no-js">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Branding, Web Design &amp; 3D Printing, Port Moody | Tipolo</title>
-<meta name="description" content="A Port Moody design studio for small businesses and makers: logos and brand identity, websites, and 3D-printed prototypes and branded objects.">
-<link rel="canonical" href="https://www.tipolo.ca/">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#F5F2E9">
-<meta name="format-detection" content="telephone=no">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Tipolo Design Studio">
-<meta property="og:title" content="Branding, Web Design &amp; 3D Printing, Port Moody | Tipolo">
-<meta property="og:description" content="A Port Moody design studio for small businesses and makers: logos and brand identity, websites, and 3D-printed prototypes and branded objects.">
-<meta property="og:url" content="https://www.tipolo.ca/">
-<meta property="og:locale" content="en_CA">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Branding, Web Design &amp; 3D Printing, Port Moody | Tipolo">
-<meta name="twitter:description" content="A Port Moody design studio for small businesses and makers: logos and brand identity, websites, and 3D-printed prototypes and branded objects.">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Tipolo Design Studio",
-  "description": "Brand identity, website design and 3D printing studio",
-  "url": "https://www.tipolo.ca/",
-  "email": "hello@tipolo.ca",
-  "address": { "@type": "PostalAddress", "addressLocality": "Port Moody", "addressRegion": "BC", "addressCountry": "CA" }
-}
-</script>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tipolo Design Studio — Under Construction</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.web3forms.com">
-<!-- Roboto for headings and body. Fredoka lives only inside the logo image (assets/tipolo-logo*.png), same as the inner pages. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#F5F2E9;
+    color:#242A20;
+    font-family:'Fredoka', ui-rounded, "Segoe UI", system-ui, sans-serif;
+    text-align:center;
+    padding:24px;
+  }
+  .card{
+    max-width:460px;
+    width:100%;
+    padding:40px 0;
+  }
+  .tag{
+    font-size:34px;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+    color:#242A20;
+    margin-bottom:14px;
+    font-weight:700;
+    line-height:1.2;
+  }
+  .tagline{
+    font-size:14px;
+    color:#565C4E;
+    letter-spacing:0.01em;
+    margin-bottom:28px;
+    line-height:1.5;
+  }
+  h1{
+    font-size:18px;
+    font-weight:500;
+    letter-spacing:-0.005em;
+    color:#565C4E;
+    margin-bottom:16px;
+  }
+  p{
+    font-size:16px;
+    color:#565C4E;
+    line-height:1.6;
+    margin-bottom:28px;
+  }
+  a{
+    color:#5C6B2F;
+    font-weight:600;
+    text-decoration:none;
+    border-bottom:2px solid #5C6B2F;
+  }
+  a:hover{
+    color:#3E4A1F;
+  }
+  form{
+    text-align:left;
+    margin-top:8px;
+  }
+  .field{
+    margin-bottom:16px;
+  }
+  label{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    color:#242A20;
+    margin-bottom:6px;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea{
+    width:100%;
+    font-family:inherit;
+    font-size:15px;
+    color:#242A20;
+    background:#FFFFFF;
+    border:1px solid #D8D3C4;
+    border-radius:8px;
+    padding:11px 12px;
+    outline:none;
+    transition:border-color 0.15s ease;
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="tel"]:focus,
+  textarea:focus{
+    border-color:#5C6B2F;
+  }
+  textarea{
+    min-height:96px;
+    resize:vertical;
+  }
+  .h-captcha{
+    margin-bottom:16px;
+    display:flex;
+    justify-content:center;
+  }
+  button[type="submit"]{
+    width:100%;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:600;
+    color:#F5F2E9;
+    background:#5C6B2F;
+    border:none;
+    border-radius:8px;
+    padding:13px 12px;
+    cursor:pointer;
+    transition:background 0.15s ease;
+  }
+  button[type="submit"]:hover{
+    background:#3E4A1F;
+  }
+  button[type="submit"]:disabled{
+    opacity:0.6;
+    cursor:not-allowed;
+  }
+  .form-note{
+    font-size:12px;
+    color:#7C8A6B;
+    margin-top:12px;
+    margin-bottom:0;
+    line-height:1.5;
+  }
+  .status-msg{
+    display:none;
+    font-size:14px;
+    line-height:1.6;
+    padding:14px 16px;
+    border-radius:8px;
+    margin-top:16px;
+    text-align:left;
+  }
+  .status-msg.success{
+    background:#E7EDE0;
+    color:#3F4B33;
+  }
+  .status-msg.error{
+    background:#F5E3DC;
+    color:#7A3F1D;
+  }
+  .divider{
+    height:1px;
+    background:#DCD7C9;
+    margin:32px 0;
+  }
+  .contact-line{
+    font-size:14px;
+    color:#565C4E;
+  }
+</style>
 </head>
-
 <body>
-<a class="skip" href="#main">Skip to content</a>
+  <div class="card">
+    <div class="tag">Tipolo Design Studio</div>
+    <div class="tagline">Branding, Websites &amp; 3D Printing<br>Serving Metro Vancouver</div>
+    <h1>We're under construction</h1>
+    <p>Our website is on its way. In the meantime, send us a quick inquiry below and we'll be happy to help.</p>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/" aria-current="page"><img src="/assets/tipolo-logo.png" alt="Tipolo Design Studio" width="759" height="247"></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="/" aria-current="page">Home</a>
-      <a href="/services/">Services</a>
-      <a href="/studio/">Studio</a>
-      <a class="btn" href="#start">Start a project <span class="arrow" aria-hidden="true">&rarr;</span></a>
-    </nav>
-  </div>
-</header>
+    <form id="inquiry-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="eb3e74cb-2a36-4678-8cbb-8c00e4bf12bf">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
-<main id="main">
-
-  <!-- ============ HERO ============ -->
-  <section class="home-hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <h1 id="hero-title" class="display reveal">Brands, websites and objects for small businesses.</h1>
-      <div class="hero-row">
-        <div class="reveal" style="--i:1">
-          <p class="lede">Tipolo is a graphic design studio in Port Moody, BC. Logos, websites and 3D printing, from one designer.</p>
-          <div class="actions">
-            <a class="btn btn--lg" href="#start">Start a project <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            <a class="link" href="#work">See the work</a>
-          </div>
-          <p class="hero-meta">10+ years in design. Brand, web and 3D print. Port Moody, BC.</p>
-        </div>
-        <figure class="reveal" style="--i:2;margin:0">
-          <div class="stack" role="img" aria-label="A 3D printer nozzle building three layers: brand identity, website and 3D printing, one on top of the other.">
-            <div class="stack-gantry" aria-hidden="true"></div>
-            <div class="nozzle" aria-hidden="true"><i></i><b></b></div>
-            <div class="layers" aria-hidden="true">
-              <div class="layer l1">Brand identity <small>Logo, colours, guide</small></div>
-              <div class="layer l2">Website <small>Squarespace, Shopify</small></div>
-              <div class="layer l3">3D printing <small>PLA, PETG</small></div>
-            </div>
-          </div>
-        </figure>
+      <div class="field">
+        <label for="name">Name *</label>
+        <input type="text" id="name" name="name" required autocomplete="name">
       </div>
-    </div>
-  </section>
 
-  <div class="strip" aria-hidden="true">
-    <div class="strip-track">
-      <span>Brand</span><span>Website</span><span>Object</span><span>Brand</span><span>Website</span><span>Object</span>
-      <span>Brand</span><span>Website</span><span>Object</span><span>Brand</span><span>Website</span><span>Object</span>
-    </div>
+      <div class="field">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone number *</label>
+        <input type="tel" id="phone" name="phone" required autocomplete="tel" pattern="^[0-9+\(\)\-\s]{7,20}$" title="Enter a valid phone number (digits, spaces, +, -, ( ) only)">
+      </div>
+
+      <div class="field">
+        <label for="message">Brief description of inquiry *</label>
+        <textarea id="message" name="message" required placeholder="A sentence or two about your project"></textarea>
+      </div>
+
+      <div class="h-captcha" data-captcha="true"></div>
+
+      <button type="submit" id="submit-btn" disabled>Send inquiry</button>
+
+      <p class="form-note" id="captcha-hint">Please complete the verification above to enable sending.</p>
+
+      <div class="status-msg success" id="status-success">Thanks — your inquiry has been sent. We'll be in touch soon.</div>
+      <div class="status-msg error" id="status-error">Something went wrong sending your inquiry. Please try again, or email us directly below.</div>
+    </form>
+
+    <div class="divider"></div>
+    <div class="contact-line">Prefer email? Reach us at <a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a></div>
   </div>
 
-  <!-- ============ INTRO ============ -->
-  <section class="section section--intro" aria-label="Introduction">
-    <div class="wrap split">
-      <div></div>
-      <p class="statement statement--lg reveal">Since 2014, I've designed logos, brands and websites for start-ups and small businesses in Canada and the Philippines. With a 3D printer in the studio, the brand can now leave the screen too.</p>
-    </div>
-  </section>
+  <script src="https://web3forms.com/client/script.js" async defer></script>
+  <script>
+    const form = document.getElementById('inquiry-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const successMsg = document.getElementById('status-success');
+    const errorMsg = document.getElementById('status-error');
+    const captchaHint = document.getElementById('captcha-hint');
 
-  <!-- ============ SERVICES ============ -->
-  <section class="section" id="services" aria-labelledby="services-title">
-    <div class="wrap">
-      <div class="split row-head">
-        <h2 id="services-title" class="reveal">Services</h2>
-        <p class="reveal" style="--i:1"><a class="link" href="/services/">All services</a></p>
-      </div>
-
-      <ul class="svc-list">
-        <li class="svc reveal">
-          <div><h3><a href="/services/#brand">Brand identity</a></h3></div>
-          <div><p>Logos, colour, type and the guide that holds them together.</p></div>
-          <div class="svc-art" aria-hidden="true"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
-            <rect width="500" height="400" fill="#FBFAF5"/>
-            <g fill="none" stroke="#D8D3C4" stroke-width="1">
-              <circle cx="180" cy="190" r="110"/><circle cx="180" cy="190" r="70"/>
-              <path d="M70 190H290M180 80V300M102 112l156 156M258 112 102 268"/>
-            </g>
-            <rect x="120" y="130" width="120" height="120" rx="32" fill="#2D371B"/>
-            <path d="M148 162h64M180 162v62" stroke="#F5F2E9" stroke-width="14" stroke-linecap="round"/>
-            <g>
-              <rect x="330" y="90" width="110" height="46" rx="8" fill="#2D371B"/>
-              <rect x="330" y="146" width="110" height="46" rx="8" fill="#5C6B2F"/>
-              <rect x="330" y="202" width="110" height="46" rx="8" fill="#A7B08A"/>
-              <rect x="330" y="258" width="110" height="46" rx="8" fill="#D9B44A"/>
-            </g>
-            <g font-family="Roboto, sans-serif" font-size="11" fill="#F5F2E9"><text x="342" y="118">#2D371B</text><text x="342" y="174">#5C6B2F</text></g>
-            <g font-family="Roboto, sans-serif" font-size="11" fill="#242A20"><text x="342" y="230">#A7B08A</text><text x="342" y="286">#D9B44A</text></g>
-          </svg></div>
-        </li>
-        <li class="svc reveal">
-          <div><h3><a href="/services/#web">Websites</a></h3></div>
-          <div><p>Squarespace and Shopify sites your team can run.</p></div>
-          <div class="svc-art" aria-hidden="true"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
-            <rect width="500" height="400" fill="#E7EDE0"/>
-            <rect x="50" y="60" width="320" height="220" rx="12" fill="#FBFAF5" stroke="#242A20" stroke-width="2"/>
-            <path d="M50 88H370" stroke="#242A20" stroke-width="2"/>
-            <rect x="72" y="110" width="140" height="12" rx="4" fill="#242A20"/>
-            <rect x="72" y="130" width="100" height="12" rx="4" fill="#242A20"/>
-            <rect x="72" y="154" width="150" height="6" rx="3" fill="#D8D3C4"/>
-            <rect x="72" y="166" width="120" height="6" rx="3" fill="#D8D3C4"/>
-            <rect x="72" y="186" width="68" height="20" rx="10" fill="#5C6B2F"/>
-            <rect x="240" y="108" width="110" height="100" rx="8" fill="#A7B08A"/>
-            <rect x="72" y="226" width="86" height="36" rx="6" fill="#ECE7D9"/><rect x="168" y="226" width="86" height="36" rx="6" fill="#ECE7D9"/><rect x="264" y="226" width="86" height="36" rx="6" fill="#ECE7D9"/>
-            <rect x="330" y="150" width="110" height="200" rx="18" fill="#242A20"/>
-            <rect x="338" y="164" width="94" height="172" rx="10" fill="#FBFAF5"/>
-            <rect x="348" y="178" width="60" height="8" rx="3" fill="#242A20"/>
-            <rect x="348" y="192" width="44" height="8" rx="3" fill="#242A20"/>
-            <rect x="348" y="210" width="74" height="54" rx="6" fill="#A7B08A"/>
-            <rect x="348" y="274" width="50" height="16" rx="8" fill="#5C6B2F"/>
-          </svg></div>
-        </li>
-        <li class="svc reveal">
-          <div><h3><a href="/services/#print">3D printing</a></h3></div>
-          <div><p>Prototypes, logo pieces and small runs, printed in-house.</p></div>
-          <div class="svc-art" aria-hidden="true"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
-            <rect width="500" height="400" fill="#ECE7D9"/>
-            <rect x="110" y="40" width="280" height="14" rx="4" fill="#2E2920"/>
-            <rect x="110" y="40" width="14" height="300" fill="#2E2920"/><rect x="376" y="40" width="14" height="300" fill="#2E2920"/>
-            <rect x="200" y="96" width="100" height="12" rx="3" fill="#242A20"/>
-            <path d="M232 108h36v20l-10 12h-16l-10-12z" fill="#242A20"/>
-            <path d="M250 142v30" stroke="#D9B44A" stroke-width="2" stroke-dasharray="3 4"/>
-            <path d="M124 102H376" stroke="#565C4E" stroke-width="3"/>
-            <rect x="140" y="320" width="220" height="14" rx="4" fill="#565C4E"/>
-            <path d="M190 320 V250 q0 -70 60 -70 q60 0 60 70 V320z" fill="#5C6B2F"/>
-            <g stroke="#3E4A1F" stroke-width="1.2" opacity=".75">
-              <path d="M190 308H310M190 296H310M190 284H310M190 272H310M190 260H310M191 248H309M194 236H306M198 224H302M205 212H295M214 200H286M228 190H272"/>
-            </g>
-            <rect x="228" y="250" width="44" height="44" rx="12" fill="#F5F2E9"/>
-            <path d="M239 261h22M250 261v22" stroke="#5C6B2F" stroke-width="3.4" stroke-linecap="round"/>
-          </svg></div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ WORK ============
-       Real projects only. Confirm each client is happy to be named before launch. -->
-  <section class="section work-band" id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <div class="split row-head">
-        <h2 id="work-title" class="reveal">Work</h2>
-        <p class="reveal" style="--i:1"><a class="link" href="/services/#work">View all work</a></p>
-      </div>
-      <article class="reveal" style="--i:2">
-        <div class="work-frame">
-          <div class="work-art" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#E7EDE0"/><rect x="60" y="50" width="280" height="190" rx="10" fill="#FBFAF5" stroke="#242A20" stroke-width="2"/><path d="M60 76H340" stroke="#242A20" stroke-width="2"/><rect x="80" y="96" width="110" height="12" rx="4" fill="#242A20"/><rect x="80" y="116" width="80" height="12" rx="4" fill="#242A20"/><rect x="210" y="96" width="110" height="74" rx="6" fill="#A7B08A"/><rect x="80" y="186" width="70" height="36" rx="5" fill="#ECE7D9"/><rect x="165" y="186" width="70" height="36" rx="5" fill="#ECE7D9"/><rect x="250" y="186" width="70" height="36" rx="5" fill="#ECE7D9"/></svg></div>
-        </div>
-        <div class="caption-row">
-          <b>Connect Landscape Architecture</b>
-          <span>A new website for a Vancouver landscape practice.</span>
-          <span>Launched 2026.</span>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ OBJECTS (product line, phase two) ============
-       Ready for Tipolo's own 3D-printed product line. Hidden until the first
-       products exist: add cards inside .work-grid, then delete `hidden`. -->
-  <section class="section" id="objects" aria-labelledby="objects-title" hidden>
-    <div class="wrap">
-      <div class="split row-head">
-        <h2 id="objects-title">Objects</h2>
-      </div>
-      <div class="work-grid">
-        <!-- product card template:
-        <article class="work-card reveal">
-          <div class="media media--portrait"><img src="/assets/objects/NAME.webp" width="800" height="1000" loading="lazy" alt="ONE-SENTENCE DESCRIPTION"></div>
-          <span class="eyebrow">3D printed in MATERIAL</span>
-          <h3>PRODUCT NAME</h3>
-          <p class="muted">SHORT DESCRIPTION. Made to order.</p>
-        </article> -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ HOW IT WORKS ============ -->
-  <section class="section" id="process" aria-labelledby="process-title">
-    <div class="wrap split">
-      <h2 id="process-title" class="reveal">How it works</h2>
-      <p class="statement statement--lg reveal" style="--i:1">A free 20-minute call. A written proposal with a fixed fee. Design, with your feedback along the way. Files that are yours to keep.</p>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section class="section" id="about" aria-labelledby="about-title">
-    <div class="wrap split">
-      <h2 id="about-title" class="reveal">About</h2>
-      <div>
-        <p class="statement statement--lg reveal" style="--i:1">Tipolo is the studio of Jim Dema-ala, a designer with a background in visual communication and environmental design. It's small on purpose. The person on your first call is the person doing the work.</p>
-        <p class="reveal" style="--i:2;margin-top:var(--s5)"><a class="link" href="/studio/">About the studio</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ START A PROJECT (CTA destination) ============ -->
-  <section class="section section--olive" id="start" aria-labelledby="start-title">
-    <div class="wrap split split--form">
-      <div class="reveal">
-        <h2 id="start-title" class="cta-title">Have a project in mind?</h2>
-        <p class="lede" style="color:var(--on-dark-muted);margin-top:var(--s4)">Tell me about it. I reply within 48 hours.</p>
-        <p style="margin-top:var(--s4)"><a class="link" style="color:var(--on-dark)" href="mailto:hello@tipolo.ca">hello@tipolo.ca</a></p>
-      </div>
-      <div class="form-card reveal" style="--i:1">
-        <noscript><p>Our project form needs JavaScript. Please email us at <a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a> instead.</p></noscript>
-
-        <form id="inquiry-form" aria-label="Start a project" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="eb3e74cb-2a36-4678-8cbb-8c00e4bf12bf">
-          <input type="hidden" name="subject" value="New project inquiry from tipolo.ca">
-          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-          <div class="field">
-            <label for="need">What can I help with? *</label>
-            <select id="need" name="need" required>
-              <option value="" disabled selected>Choose one</option>
-              <option>Brand identity</option>
-              <option>Website</option>
-              <option>3D print or prototype</option>
-              <option>A mix</option>
-              <option>Not sure yet</option>
-            </select>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="budget">Rough budget <span class="opt">(CAD)</span></label>
-              <select id="budget" name="budget">
-                <option value="" selected>Not sure</option>
-                <option>Under $1,500</option>
-                <option>$1,500 to $5,000</option>
-                <option>$5,000 to $10,000</option>
-                <option>$10,000+</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="timing">When do you need it?</label>
-              <select id="timing" name="timing">
-                <option value="" selected>Just exploring</option>
-                <option>Within a month</option>
-                <option>This season</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="name">Your name *</label>
-              <input type="text" id="name" name="name" required autocomplete="name">
-            </div>
-            <div class="field">
-              <label for="email">Email *</label>
-              <input type="email" id="email" name="email" required autocomplete="email" placeholder="I'll reply here">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="phone">Phone <span class="opt">(optional)</span></label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="If you'd rather talk" pattern="^[0-9+\(\)\-\s]{7,20}$" title="Enter a valid phone number (digits, spaces, +, -, ( ) only)">
-          </div>
-
-          <div class="field">
-            <label for="message">Tell me about your project *</label>
-            <textarea id="message" name="message" required placeholder="e.g. We're a new dog grooming shop and need a logo, a simple site and printed signs."></textarea>
-          </div>
-
-          <div class="field">
-            <label for="files">Link to files or your current site <span class="opt">(optional)</span></label>
-            <input type="url" id="files" name="files" placeholder="https://" aria-describedby="files-hint">
-            <p class="field-hint" id="files-hint">Google Drive, Dropbox or your website. For prints, a link to an STL or 3MF.</p>
-          </div>
-
-          <div class="h-captcha" data-captcha="true"></div>
-
-          <button type="submit" class="btn" id="submit-btn" disabled>Send project details</button>
-
-          <p class="form-note" id="captcha-hint" aria-live="polite">Please tick the box above so I know you're a person.</p>
-          <p class="form-note">No obligation. Your details are only used to reply to you.</p>
-
-          <div class="status-msg success" id="status-success" role="status">Thanks, your details are in. I'll reply within 48 hours to set up a short call.</div>
-          <div class="status-msg error" id="status-error" role="alert">Something went wrong and your message didn't send. Please try again, or email hello@tipolo.ca.</div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <a class="footer-cta" href="mailto:hello@tipolo.ca"><span><span class="footer-cta-label">Say hello</span>hello@tipolo.ca</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
-    <div class="cols">
-      <div>
-        <a class="brand" href="/"><img src="/assets/tipolo-logo-cream.png" alt="Tipolo Design Studio" width="759" height="247"></a>
-        <p style="margin-top:16px;max-width:38ch;">Brand identity, websites and 3D-printed objects for small businesses and makers. Based in Port Moody, BC.</p>
-      </div>
-      <div>
-        <h2>Pages</h2>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/services/">Services</a></li>
-          <li><a href="/objects/">Custom pieces</a></li>
-          <li><a href="/studio/">Studio</a></li>
-          <li><a href="#start">Start a project</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Get in touch</h2>
-        <ul>
-          <li><a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a></li>
-          <li><a href="https://www.instagram.com/tipolodesignstudio/" rel="noopener">Instagram</a></li>
-                  </ul>
-      </div>
-    </div>
-    <div class="legal">
-      <span>&copy; 2026 Tipolo Design Studio, Port Moody, BC</span>
-      <span>Branding, websites and 3D printing in Port Moody, BC</span>
-    </div>
-  </div>
-</footer>
-
-<script src="https://web3forms.com/client/script.js" async defer></script>
-<script src="/assets/site.js" defer></script>
-<script>
-  /* ---------- Inquiry form (Web3Forms + hCaptcha) ---------- */
-  const form = document.getElementById('inquiry-form');
-  const submitBtn = document.getElementById('submit-btn');
-  const successMsg = document.getElementById('status-success');
-  const errorMsg = document.getElementById('status-error');
-  const captchaHint = document.getElementById('captcha-hint');
-
-  function captchaResponse() {
-    const field = form.querySelector('textarea[name="h-captcha-response"], input[name="h-captcha-response"]');
-    return field ? field.value : '';
-  }
-
-  let sending = false;
-  function refreshCaptchaState() {
-    if (sending) return;
-    const solved = captchaResponse().length > 0;
-    submitBtn.disabled = !solved;
-    captchaHint.style.display = solved ? 'none' : 'block';
-  }
-  setInterval(refreshCaptchaState, 400);
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
+    function captchaResponse() {
+      const field = form.querySelector('textarea[name="h-captcha-response"], input[name="h-captcha-response"]');
+      return field ? field.value : '';
     }
-    if (!captchaResponse()) {
-      refreshCaptchaState();
-      return;
+
+    let sending = false;
+    function refreshCaptchaState() {
+      if (sending) return;
+      const solved = captchaResponse().length > 0;
+      submitBtn.disabled = !solved;
+      captchaHint.style.display = solved ? 'none' : 'block';
     }
-    successMsg.style.display = 'none';
-    errorMsg.style.display = 'none';
-    sending = true;
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
+    setInterval(refreshCaptchaState, 400);
 
-    const formData = new FormData(form);
-    const payload = Object.fromEntries(formData.entries());
-    payload.access_key = form.access_key.value;
-
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload)
-    })
-      .then((res) => res.json())
-      .then((json) => {
-        if (json.success) {
-          form.reset();
-          if (window.hcaptcha) { window.hcaptcha.reset(); }
-          successMsg.style.display = 'block';
-        } else {
-          errorMsg.style.display = 'block';
-        }
-      })
-      .catch(() => {
-        errorMsg.style.display = 'block';
-      })
-      .finally(() => {
-        sending = false;
-        submitBtn.textContent = 'Send project details';
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      if (!captchaResponse()) {
         refreshCaptchaState();
-      });
-  });
-</script>
+        return;
+      }
+      successMsg.style.display = 'none';
+      errorMsg.style.display = 'none';
+      sending = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+      payload.access_key = form.access_key.value;
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then((res) => res.json())
+        .then((json) => {
+          if (json.success) {
+            form.reset();
+            if (window.hcaptcha) { window.hcaptcha.reset(); }
+            successMsg.style.display = 'block';
+          } else {
+            errorMsg.style.display = 'block';
+          }
+        })
+        .catch(() => {
+          errorMsg.style.display = 'block';
+        })
+        .finally(() => {
+          sending = false;
+          submitBtn.textContent = 'Send inquiry';
+          refreshCaptchaState();
+        });
+    });
+  </script>
 </body>
 </html>
