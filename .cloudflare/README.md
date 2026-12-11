@@ -16,19 +16,21 @@ Project settings (Workers & Pages -> this project -> Settings -> Build):
 The watch-path exclusion stops the daily Supabase keepalive commit (it only
 touches `.github/keepalive/last-run.txt`) from triggering a deploy.
 
-`_headers` sets security and cache headers. `404.html` is the not-found page;
-without it Pages would answer every unknown URL with the homepage.
+`_headers` sets security and cache headers. There is no `404.html` while the
+holding page is live, so Pages answers any unknown URL with the contact page.
 
 `CNAME` is only used by GitHub Pages. The build leaves it out, and it can be
 deleted once GitHub Pages is turned off.
 
-## Password lock
+## Holding page and the studio site
 
-`functions/_middleware.js` puts the whole site behind a password while the
-`SITE_PASSWORD` variable is set (Settings -> Variables and Secrets, type
-**Secret**, Production and Preview). Browsers show their own sign-in box; any
-user name works, only the password is checked. Locked pages are sent with
-`noindex` so search engines skip them.
+`main` currently serves the temporary "under construction" contact page
+(`index.html`, Web3Forms + hCaptcha). It is public: the password lock
+(`functions/_middleware.js`) was removed with the studio site, so the
+`SITE_PASSWORD` secret does nothing on `main` and can be deleted.
 
-To open the site to the public: delete `SITE_PASSWORD`, then redeploy the
-latest deployment (Deployments -> ... -> Retry deployment).
+The full studio site (pages, `assets/`, `404.html` and the password lock) is
+kept in git history at commit `aed98ad`. To relaunch it, revert the pull
+request that put the holding page back (GitHub -> the merged PR -> Revert),
+or restore those files from `aed98ad`. If the site should still be locked
+when it comes back, keep `SITE_PASSWORD` set before merging.
