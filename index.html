@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tipolo Design Studio | Multimedia Design</title>
-<meta name="description" content="Tipolo Design Studio, multimedia design in Port Moody, BC. Our website is on its way. Send us an inquiry.">
+<meta name="description" content="Tipolo Design Studio, multimedia design in Port Moody, BC. Tell us what you're making.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
@@ -96,18 +96,12 @@
   .site-footer a{color:var(--on-dark);text-decoration:none;}
   .site-footer a:hover{text-decoration:underline;text-underline-offset:4px;}
   .site-footer :focus-visible{outline-color:var(--broom);}
-  .footer-cta{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);padding-bottom:var(--s7);margin-bottom:var(--s7);border-bottom:1px solid rgba(245,242,233,.14);font-size:clamp(2rem, .9rem + 5.4vw, 7rem);font-weight:500;line-height:.95;letter-spacing:-.045em;overflow-wrap:anywhere;}
+  .footer-cta{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);padding-bottom:var(--s7);margin-bottom:var(--s4);border-bottom:1px solid rgba(245,242,233,.14);font-size:clamp(2rem, .9rem + 5.4vw, 7rem);font-weight:500;line-height:.95;letter-spacing:-.045em;overflow-wrap:anywhere;}
   .site-footer a.footer-cta,.site-footer a.footer-cta:hover{color:var(--on-dark);text-decoration:none;}
   .footer-cta-label{display:block;font-size:15px;letter-spacing:0;font-weight:400;color:var(--on-dark-muted);margin-bottom:var(--s3);}
   .footer-cta .arrow{color:var(--broom);transition:transform .45s var(--ease);}
   .footer-cta:hover .arrow{transform:translateX(12px);}
-  .site-footer .brand-img{height:36px;width:auto;display:block;}
-  .site-footer .cols{display:grid;gap:var(--s5);}
-  @media (min-width:760px){.site-footer .cols{grid-template-columns:8fr 4fr;}}
-  @media (min-width:1000px){.site-footer .cols{grid-template-columns:9fr 3fr;}}
-  .site-footer h2{font-size:15px;color:var(--on-dark-muted);font-weight:400;margin-bottom:var(--s3);}
-  .site-footer ul{list-style:none;display:grid;gap:8px;}
-  .site-footer .legal{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid rgba(245,242,233,.14);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s3);color:#B9B8AA;font-size:13px;}
+  .site-footer .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s3);color:#B9B8AA;font-size:13px;}
   @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
 </style>
 </head>
@@ -117,8 +111,8 @@
     <div class="intro">
       <img class="logo" src="/assets/tipolo-logo.png" alt="Tipolo Design Studio" width="759" height="247">
       <div class="tagline">Multimedia Design</div>
-      <h1>We're under construction</h1>
-      <p>Our website is on its way. In the meantime, send us a quick inquiry below and we'll be happy to help.</p>
+      <h1>Something new is taking shape.</h1>
+      <p>Our new site is almost ready. Tell us what you're making and we'll reply within 48 hours.</p>
     </div>
 
     <form id="inquiry-form" action="https://api.web3forms.com/submit" method="POST">
@@ -141,18 +135,18 @@
       </div>
 
       <div class="field">
-        <label for="message">Brief description of inquiry *</label>
-        <textarea id="message" name="message" required placeholder="A sentence or two about your project"></textarea>
+        <label for="message">Your project *</label>
+        <textarea id="message" name="message" required placeholder="A sentence or two is plenty"></textarea>
       </div>
 
       <div class="h-captcha" data-captcha="true"></div>
 
-      <button type="submit" id="submit-btn" disabled>Send inquiry</button>
+      <button type="submit" id="submit-btn" disabled>Send</button>
 
-      <p class="form-note" id="captcha-hint">Please complete the verification above to enable sending.</p>
+      <p class="form-note" id="captcha-hint">Complete the check above to send.</p>
 
-      <div class="status-msg success" id="status-success">Thanks, your inquiry has been sent. We'll be in touch soon.</div>
-      <div class="status-msg error" id="status-error">Something went wrong sending your inquiry. Please try again, or email us at hello@tipolo.ca.</div>
+      <div class="status-msg success" id="status-success">Thanks. We'll reply within 48 hours.</div>
+      <div class="status-msg error" id="status-error">That didn't go through. Please try again.</div>
     </form>
 
   </div>
@@ -160,23 +154,10 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <a class="footer-cta" href="mailto:hello@tipolo.ca"><span><span class="footer-cta-label">Say hello</span>hello@tipolo.ca</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
-    <div class="cols">
-      <div>
-        <img class="brand-img" src="/assets/tipolo-logo-cream.png" alt="Tipolo Design Studio" width="759" height="247">
-        <p style="margin-top:16px;max-width:38ch;">Multimedia design for small businesses and makers. Based in Port Moody, BC.</p>
-      </div>
-      <div>
-        <h2>Get in touch</h2>
-        <ul>
-          <li><a href="mailto:hello@tipolo.ca">hello@tipolo.ca</a></li>
-          <li><a href="https://www.instagram.com/tipolodesignstudio/" rel="noopener">Instagram</a></li>
-        </ul>
-      </div>
-    </div>
+    <a class="footer-cta" href="mailto:hello@tipolo.ca"><span><span class="footer-cta-label">Have an idea? Let's make it real.</span>hello@tipolo.ca</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
     <div class="legal">
       <span>&copy; 2026 Tipolo Design Studio, Port Moody, BC</span>
-      <span>Multimedia design in Port Moody, BC</span>
+      <a href="https://www.instagram.com/tipolodesignstudio/" rel="noopener">Instagram</a>
     </div>
   </div>
 </footer>
@@ -243,7 +224,7 @@
         })
         .finally(() => {
           sending = false;
-          submitBtn.textContent = 'Send inquiry';
+          submitBtn.textContent = 'Send';
           refreshCaptchaState();
         });
     });
