@@ -16,21 +16,17 @@ Project settings (Workers & Pages -> this project -> Settings -> Build):
 The watch-path exclusion stops the daily Supabase keepalive commit (it only
 touches `.github/keepalive/last-run.txt`) from triggering a deploy.
 
-`_headers` sets security and cache headers. There is no `404.html` while the
-holding page is live, so Pages answers any unknown URL with the contact page.
+`_headers` sets security and cache headers. Unknown URLs get `404.html`.
 
 `CNAME` is only used by GitHub Pages. The build leaves it out, and it can be
 deleted once GitHub Pages is turned off.
 
-## Holding page and the studio site
+## The site
 
-`main` currently serves the temporary "under construction" contact page
-(`index.html`, Web3Forms + hCaptcha). It is public: the password lock
-(`functions/_middleware.js`) was removed with the studio site, so the
-`SITE_PASSWORD` secret does nothing on `main` and can be deleted.
+Five hand-written pages (`index.html`, `services/`, `store/`, `about/`,
+`contact/`) share `assets/site.css`. The header and footer are repeated in
+each file, so change them in all five and in `404.html`. The contact form
+posts to Web3Forms with hCaptcha (`assets/contact.js`).
 
-The full studio site (pages, `assets/`, `404.html` and the password lock) is
-kept in git history at commit `aed98ad`. To relaunch it, revert the pull
-request that put the holding page back (GitHub -> the merged PR -> Revert),
-or restore those files from `aed98ad`. If the site should still be locked
-when it comes back, keep `SITE_PASSWORD` set before merging.
+Earlier versions stay in git history: the holding page at `222b8f0` and the
+first studio site at `aed98ad`.
