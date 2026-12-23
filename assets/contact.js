@@ -1,14 +1,10 @@
-// Contact form: preselects a service from ?for=, waits for hCaptcha, then
-// posts to Web3Forms and reports the result in place.
+// Contact form: waits for hCaptcha, then posts to Web3Forms and reports the
+// result in place.
 const form = document.getElementById('inquiry-form');
 const button = document.getElementById('submit-btn');
 const hint = document.getElementById('captcha-hint');
 const status = document.getElementById('status');
 let sending = false;
-
-const wanted = new URLSearchParams(location.search).get('for');
-const choice = [...form.elements.service].find((radio) => radio.dataset.for === wanted);
-if (choice) choice.checked = true;
 
 function captchaSolved() {
   const field = form.querySelector('[name="h-captcha-response"]');
