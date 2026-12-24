@@ -42,9 +42,9 @@ form.addEventListener('submit', async (event) => {
     const result = await response.json();
     if (!result.success) throw new Error(result.message);
     form.reset();
-    report('Thanks, I got your message.', false);
+    report('Thanks, we got your message.', false);
   } catch {
-    report('That didn’t send. Please try again, or email me below.', true);
+    report('That didn’t send. Please try again, or email us below.', true);
   } finally {
     if (window.hcaptcha) window.hcaptcha.reset();
     sending = false;
