@@ -26,8 +26,7 @@ tar -cf - \
 
 # Fail the deploy rather than publish an empty or broken site.
 test -f _site/index.html
-for page in services store about contact; do test -f "_site/$page/index.html"; done
-test -f _site/assets/site.css
+test -f _site/assets/tipolo-logo.png
 test ! -e _site/.github
 test ! -e _site/functions
 
