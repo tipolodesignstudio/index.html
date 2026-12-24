@@ -38,7 +38,7 @@ body {
 }
 a { color: inherit; }
 img, svg { display: block; max-width: 100%; }
-h1, h2, .creed p { font-weight: 700; letter-spacing: -.045em; line-height: .95; text-wrap: balance; }
+h1, h2 { font-weight: 700; letter-spacing: -.045em; line-height: .95; text-wrap: balance; }
 h1 { font-size: clamp(52px, 9vw, 152px); }
 h2 { font-size: clamp(40px, 5.4vw, 88px); }
 p { max-width: 34em; text-wrap: pretty; }
@@ -137,7 +137,7 @@ p { max-width: 34em; text-wrap: pretty; }
   --solid: var(--cream-2); --tint: #b3a294; --deep: #8d7868; --line: #a8978a;
 }
 .fused > div { padding: var(--space) 0; }
-.fused h2 { font-size: clamp(48px, 6.6vw, 116px); margin-bottom: 32px; }
+.fused h2 { font-size: clamp(44px, 5.6vw, 100px); margin-bottom: 32px; }
 .fused .art { width: 100%; align-self: center; overflow: visible; }
 
 /* Heading left, words right */
@@ -186,8 +186,7 @@ p { max-width: 34em; text-wrap: pretty; }
 .stem, .vein { fill: none; stroke: var(--light-green); stroke-linecap: round; }
 .stem { stroke-width: 13; }
 .vein { stroke-width: 6; }
-.creed { background: var(--taupe); color: var(--cream); padding: var(--space) var(--gutter); }
-.creed p { max-width: none; font-size: clamp(52px, 11.4vw, 210px); }
+.bio { background: var(--taupe); color: var(--cream); }
 
 /* Contact */
 .ask-page { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
