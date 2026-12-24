@@ -1,95 +1,233 @@
 <!DOCTYPE html>
-<html lang="en-CA">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tipolo | Multimedia Design Studio in Port Moody, BC</title>
-<meta name="description" content="Tipolo is a small multimedia design studio in Port Moody, BC. Logos, websites, print and 3D printing by Jim Dema-ala.">
-<link rel="canonical" href="https://www.tipolo.ca/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Tipolo Design Studio">
-<meta property="og:title" content="Tipolo | Multimedia Design Studio in Port Moody, BC">
-<meta property="og:description" content="Tipolo is a small multimedia design studio in Port Moody, BC. Logos, websites, print and 3D printing by Jim Dema-ala.">
-<meta property="og:url" content="https://www.tipolo.ca/">
-<meta property="og:image" content="https://www.tipolo.ca/assets/share.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/touch-icon.png">
-<link rel="preload" href="/assets/roboto.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Tipolo Design Studio","url":"https://www.tipolo.ca/","logo":"https://www.tipolo.ca/assets/logo.svg","image":"https://www.tipolo.ca/assets/share.png","email":"hello@tipolo.ca","address":{"@type":"PostalAddress","addressLocality":"Port Moody","addressRegion":"BC","addressCountry":"CA"},"sameAs":["https://www.instagram.com/tipolodesignstudio/"]}
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tipolo Design Studio | Multimedia Design</title>
+<meta name="description" content="Tipolo Design Studio, multimedia design in Port Moody, BC. Tell us what you're making.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --cream:#F5F2E9; --line:#D8D3C4; --olive:#5C6B2F; --olive-deep:#3E4A1F;
+    --dark:#242A20; --muted:#4F5646; --broom:#D9B44A;
+    --on-dark:#F5F2E9; --on-dark-muted:#C9CDB8;
+    --s3:16px; --s4:24px; --s5:32px; --s7:64px; --s8:96px;
+    --gutter:clamp(20px, 4vw, 48px);
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background:var(--cream);
+    color:var(--dark);
+    font-family:'Roboto', "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  :focus-visible{outline:2px solid var(--olive);outline-offset:3px;}
+  main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    padding:clamp(48px, 9vw, 112px) var(--gutter) clamp(64px, 9vw, 120px);
+  }
+  .card{max-width:480px;width:100%;}
+  .intro{text-align:center;margin-bottom:var(--s5);}
+  .logo{display:block;width:min(260px, 72%);height:auto;margin:0 auto 20px;}
+  .tagline{
+    font-size:15px;
+    font-weight:400;
+    color:var(--muted);
+    letter-spacing:.01em;
+    margin-bottom:var(--s5);
+  }
+  h1{
+    font-size:clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+    font-weight:500;
+    letter-spacing:-.025em;
+    line-height:1.1;
+    color:var(--dark);
+    margin-bottom:12px;
+  }
+  .intro p{font-size:17px;color:var(--muted);line-height:1.6;}
+  .field{margin-bottom:var(--s3);}
+  label{display:block;font-size:14px;font-weight:500;color:var(--dark);margin-bottom:6px;}
+  input[type="text"],input[type="email"],input[type="tel"],textarea{
+    width:100%;
+    font-family:inherit;
+    font-size:16px;
+    color:var(--dark);
+    background:#fff;
+    border:1px solid #938D79;
+    border-radius:4px;
+    padding:12px 13px;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input:focus,textarea:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 3px rgba(92,107,47,.18);}
+  textarea{min-height:112px;resize:vertical;}
+  .h-captcha{margin:var(--s4) 0 var(--s3);display:flex;justify-content:center;}
+  button[type="submit"]{
+    width:100%;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:500;
+    color:var(--cream);
+    background:var(--dark);
+    border:none;
+    border-radius:4px;
+    padding:15px 12px;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  button[type="submit"]:hover{background:var(--olive-deep);}
+  button[type="submit"]:disabled{opacity:.55;cursor:not-allowed;}
+  .form-note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5;text-align:center;}
+  .status-msg{display:none;font-size:15px;line-height:1.6;padding:14px 16px;border-radius:4px;margin-top:var(--s3);}
+  .status-msg.success{background:#E7EDE0;color:#3F4B33;}
+  .status-msg.error{background:#F5E3DC;color:#7A3F1D;}
+
+  /* footer: same as the studio site */
+  .site-footer{background:var(--dark) url("/assets/tipolo-leaf-pattern.svg") repeat 0 0 / 440px 480px;color:var(--on-dark-muted);padding:var(--s8) 0 var(--s5);font-size:15px;}
+  .site-footer .wrap{max-width:1320px;margin:0 auto;padding:0 var(--gutter);}
+  .site-footer a{color:var(--on-dark);text-decoration:none;}
+  .site-footer a:hover{text-decoration:underline;text-underline-offset:4px;}
+  .site-footer :focus-visible{outline-color:var(--broom);}
+  .footer-cta{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);padding-bottom:var(--s7);margin-bottom:var(--s4);border-bottom:1px solid rgba(245,242,233,.14);font-size:clamp(2rem, .9rem + 5.4vw, 7rem);font-weight:500;line-height:.95;letter-spacing:-.045em;overflow-wrap:anywhere;}
+  .site-footer a.footer-cta,.site-footer a.footer-cta:hover{color:var(--on-dark);text-decoration:none;}
+  .footer-cta-label{display:block;font-size:15px;letter-spacing:0;font-weight:400;color:var(--on-dark-muted);margin-bottom:var(--s3);}
+  .footer-cta .arrow{color:var(--broom);transition:transform .45s var(--ease);}
+  .footer-cta:hover .arrow{transform:translateX(12px);}
+  .site-footer .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s3);color:#B9B8AA;font-size:13px;}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+</style>
 </head>
-<body class="home">
-<a class="skip" href="#main">Skip to content</a>
-<header class="top">
-    <nav aria-label="Main">
-      <a href="/services/">Services</a>
-      <a href="/store/">Store</a>
-      <a href="/about/">About</a>
-      <a href="/contact/">Contact</a>
-    </nav>
-</header>
-
-<main id="main">
-<section class="hero">
-  <div class="hero-text">
-    <h1>Multimedia design studio</h1>
-    <div>
-      <p>I&rsquo;m Jim Dema-ala, and I do all the design work here.</p>
-      <a class="btn" href="/contact/">Contact me</a>
+<body>
+<main>
+  <div class="card">
+    <div class="intro">
+      <img class="logo" src="/assets/tipolo-logo.png" alt="Tipolo Design Studio" width="759" height="247">
+      <div class="tagline">Multimedia Design</div>
+      <h1>Something new is taking shape.</h1>
+      <p>Our new site is almost ready. Tell us what you're making and we'll reply within 48 hours.</p>
     </div>
-  </div>
-  <div class="mark" role="img" aria-label="Tipolo">
-    <svg style="flex-grow:105.4" viewBox="13.2 13 105.4 52.4"><path d="M51.77,13.65c.82,0,1.57.07,2.27.22.7.14,1.26.55,1.69,1.22.43.67.65,1.78.65,3.31s-.22,2.57-.65,3.24c-.43.67-1.01,1.08-1.73,1.22-.72.14-1.49.22-2.3.22h-11.59v35.64c0,.91-.08,1.78-.25,2.59-.17.82-.62,1.48-1.37,1.98-.75.5-2.03.76-3.85.76-1.68,0-2.9-.25-3.67-.76-.77-.5-1.24-1.17-1.4-2.02-.17-.84-.25-1.72-.25-2.63V23.08h-11.66c-.77,0-1.51-.08-2.23-.25-.72-.17-1.31-.58-1.76-1.22-.46-.65-.68-1.74-.68-3.28s.23-2.57.68-3.24,1.04-1.08,1.76-1.22c.72-.14,1.46-.22,2.23-.22h34.13Z"/><path d="M67.18,64.05c-1.73,0-2.98-.25-3.74-.76-.77-.5-1.24-1.19-1.4-2.05-.17-.86-.25-1.75-.25-2.66V19.19c0-.91.08-1.79.25-2.63.17-.84.64-1.52,1.4-2.05.77-.53,2.04-.79,3.82-.79s3.11.26,3.85.79c.74.53,1.2,1.21,1.37,2.05.17.84.25,1.74.25,2.7v39.38c0,.91-.1,1.79-.29,2.63-.19.84-.66,1.51-1.4,2.02-.74.5-2.03.76-3.85.76Z"/><path d="M85.25,64.05c-1.78,0-3.05-.26-3.82-.79-.77-.53-1.24-1.22-1.4-2.09-.17-.86-.25-1.75-.25-2.66V19.19c0-.91.1-1.79.29-2.63.19-.84.67-1.52,1.44-2.05.77-.53,2.04-.79,3.82-.79h14.76c1.97,0,3.98.36,6.05,1.08,2.06.72,3.97,1.84,5.72,3.35,1.75,1.51,3.17,3.37,4.25,5.58,1.08,2.21,1.62,4.8,1.62,7.78s-.54,5.56-1.62,7.74c-1.08,2.18-2.5,4.02-4.25,5.51-1.75,1.49-3.66,2.59-5.72,3.31-2.06.72-4.1,1.08-6.12,1.08h-9.22v9.43c0,.91-.1,1.79-.29,2.63-.19.84-.67,1.52-1.44,2.05-.77.53-2.04.79-3.82.79ZM90.79,38.2h9.29c1.05,0,2.1-.23,3.13-.68,1.03-.46,1.9-1.19,2.59-2.2.7-1.01,1.04-2.3,1.04-3.89,0-1.34-.3-2.52-.9-3.53-.6-1.01-1.4-1.8-2.41-2.38s-2.18-.86-3.53-.86h-9.22v13.54Z"/></svg>
-    <svg style="flex-grow:145.2" viewBox="121.200 13 145.2 52.400"><path d="M146.74,64.77c-3.46,0-6.71-.66-9.76-1.98-3.05-1.32-5.72-3.14-8.03-5.47-2.3-2.33-4.1-5.03-5.4-8.1-1.3-3.07-1.94-6.38-1.94-9.94s.64-6.98,1.91-10.15c1.27-3.17,3.02-5.94,5.26-8.32s4.83-4.24,7.81-5.58c2.98-1.34,6.14-2.02,9.5-2.02s6.78.66,9.83,1.98c3.05,1.32,5.71,3.16,7.99,5.51,2.28,2.35,4.07,5.09,5.36,8.21,1.3,3.12,1.94,6.5,1.94,10.15s-.64,6.82-1.91,9.94c-1.27,3.12-3.04,5.87-5.29,8.24-2.26,2.38-4.86,4.22-7.81,5.54-2.95,1.32-6.11,1.98-9.47,1.98ZM146.38,53.82c1.92,0,3.72-.38,5.4-1.15,1.68-.77,3.16-1.81,4.43-3.13,1.27-1.32,2.26-2.88,2.95-4.68.7-1.8,1.04-3.73,1.04-5.8s-.36-4-1.08-5.8c-.72-1.8-1.72-3.38-2.99-4.75-1.27-1.37-2.74-2.42-4.39-3.17-1.66-.74-3.44-1.12-5.36-1.12s-3.64.37-5.29,1.12c-1.66.74-3.12,1.8-4.39,3.17-1.27,1.37-2.28,2.95-3.02,4.75-.75,1.8-1.12,3.73-1.12,5.8s.37,3.92,1.12,5.72c.74,1.8,1.75,3.37,3.02,4.72,1.27,1.34,2.74,2.4,4.39,3.17,1.66.77,3.42,1.15,5.29,1.15Z"/><path d="M182.74,64.05c-1.73,0-2.99-.25-3.78-.76-.79-.5-1.27-1.19-1.44-2.05-.17-.86-.25-1.75-.25-2.66V19.19c0-.91.08-1.79.25-2.63.17-.84.64-1.52,1.4-2.05.77-.53,2.04-.79,3.82-.79s3.11.26,3.85.79c.74.53,1.2,1.21,1.37,2.05.17.84.25,1.74.25,2.7v35.28h19.73c.82,0,1.58.07,2.3.22.72.14,1.31.55,1.76,1.22.46.67.68,1.78.68,3.31s-.24,2.58-.72,3.28c-.48.7-1.07,1.12-1.76,1.26-.7.14-1.45.22-2.27.22h-25.2Z"/><path d="M241.27,64.77c-3.46,0-6.71-.66-9.76-1.98-3.05-1.32-5.72-3.14-8.03-5.47-2.3-2.33-4.1-5.03-5.4-8.1-1.3-3.07-1.94-6.38-1.94-9.94s.64-6.98,1.91-10.15c1.27-3.17,3.02-5.94,5.26-8.32s4.83-4.24,7.81-5.58c2.98-1.34,6.14-2.02,9.5-2.02s6.78.66,9.83,1.98c3.05,1.32,5.71,3.16,7.99,5.51,2.28,2.35,4.07,5.09,5.36,8.21,1.3,3.12,1.94,6.5,1.94,10.15s-.64,6.82-1.91,9.94c-1.27,3.12-3.04,5.87-5.29,8.24-2.26,2.38-4.86,4.22-7.81,5.54-2.95,1.32-6.11,1.98-9.47,1.98ZM240.91,53.82c1.92,0,3.72-.38,5.4-1.15,1.68-.77,3.16-1.81,4.43-3.13,1.27-1.32,2.26-2.88,2.95-4.68.7-1.8,1.04-3.73,1.04-5.8s-.36-4-1.08-5.8c-.72-1.8-1.72-3.38-2.99-4.75-1.27-1.37-2.74-2.42-4.39-3.17-1.66-.74-3.44-1.12-5.36-1.12s-3.64.37-5.29,1.12c-1.66.74-3.12,1.8-4.39,3.17-1.27,1.37-2.28,2.95-3.02,4.75-.75,1.8-1.12,3.73-1.12,5.8s.37,3.92,1.12,5.72c.74,1.8,1.75,3.37,3.02,4.72,1.27,1.34,2.74,2.4,4.39,3.17,1.66.77,3.42,1.15,5.29,1.15Z"/></svg>
-  </div>
-</section>
 
-<section class="fused">
-  <div>
-    <h2>Logos, websites, print and 3D printing</h2>
-    <a class="link" href="/services/">See services</a>
-  </div>
-  <svg class="art" viewBox="-14 -10 100 106" aria-hidden="true">
-    <path class="guide" d="M4 -30V112M68 -30V112M-20 8H200M-20 73H200"/>
-      <path class="deep" fill-rule="evenodd" d="M4 58a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 58a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <path class="tint" fill-rule="evenodd" d="M4 55.5a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 55.5a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <path class="deep" fill-rule="evenodd" d="M4 53a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 53a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <path class="tint" fill-rule="evenodd" d="M4 50.5a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 50.5a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <path class="deep" fill-rule="evenodd" d="M4 48a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 48a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <path class="tint" fill-rule="evenodd" d="M4 45.5a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 45.5a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <path class="deep" fill-rule="evenodd" d="M4 43a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 43a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <path class="tint" fill-rule="evenodd" d="M4 40.5a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 40.5a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <path class="deep" fill-rule="evenodd" d="M4 38a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 38a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <path class="tint" fill-rule="evenodd" d="M4 35.5a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 35.5a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <path class="deep" fill-rule="evenodd" d="M4 33a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 33a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <path class="tint" fill-rule="evenodd" d="M4 30.5a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 30.5a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <path class="deep" fill-rule="evenodd" d="M4 28a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 28a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <path class="tint" fill-rule="evenodd" d="M4 25.5a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 25.5a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <path class="solid" fill-rule="evenodd" d="M4 23a32 15 0 1 0 64 0a32 15 0 1 0-64 0ZM21 23a15 6.500 0 1 1 30 0a15 6.500 0 1 1-30 0Z"/>
-      <g class="node"><rect x="2" y="6" width="4" height="4"/><rect x="66" y="6" width="4" height="4"/><rect x="2" y="71" width="4" height="4"/><rect x="66" y="71" width="4" height="4"/></g>
-      <path class="cursor" transform="translate(21 50.500)" d="M47 22.500l0 17.500 4.300-3.900 2.900 6.400 3.300-1.500-2.900-6.300 5.800-.5Z"/>
-  </svg>
-</section>
+    <form id="inquiry-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="eb3e74cb-2a36-4678-8cbb-8c00e4bf12bf">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
-<section class="say">
-  <h2>The first call is free</h2>
-  <div>
-    <p>It takes about 20 minutes. Tell me what you need and roughly what you can spend, and I&rsquo;ll let you know if I can help.</p>
-    <a class="link" href="/contact/">Set up a call</a>
+      <div class="field">
+        <label for="name">Name *</label>
+        <input type="text" id="name" name="name" required autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone number *</label>
+        <input type="tel" id="phone" name="phone" required autocomplete="tel" pattern="^[0-9+\(\)\-\s]{7,20}$" title="Enter a valid phone number (digits, spaces, +, -, ( ) only)">
+      </div>
+
+      <div class="field">
+        <label for="message">Your project *</label>
+        <textarea id="message" name="message" required placeholder="A sentence or two is plenty"></textarea>
+      </div>
+
+      <div class="h-captcha" data-captcha="true"></div>
+
+      <button type="submit" id="submit-btn" disabled>Send</button>
+
+      <p class="form-note" id="captcha-hint">Complete the check above to send.</p>
+
+      <div class="status-msg success" id="status-success">Thanks. We'll reply within 48 hours.</div>
+      <div class="status-msg error" id="status-error">That didn't go through. Please try again.</div>
+    </form>
+
   </div>
-</section>
 </main>
 
-<footer class="foot">
-  <a class="mail" href="mailto:hello@tipolo.ca"><span class="ask">Email me</span>hello@tipolo.ca</a>
-  <div class="legal">
-    <span>&copy; 2026 Tipolo Design Studio</span>
-    <span>Port Moody, BC</span>
-    <a href="https://www.instagram.com/tipolodesignstudio/" rel="noopener">Instagram</a>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="footer-cta" href="mailto:hello@tipolo.ca"><span><span class="footer-cta-label">Have an idea? Let's make it real.</span>hello@tipolo.ca</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <div class="legal">
+      <span>&copy; 2026 Tipolo Design Studio, Port Moody, BC</span>
+      <a href="https://www.instagram.com/tipolodesignstudio/" rel="noopener">Instagram</a>
+    </div>
   </div>
 </footer>
+
+  <script src="https://web3forms.com/client/script.js" async defer></script>
+  <script>
+    const form = document.getElementById('inquiry-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const successMsg = document.getElementById('status-success');
+    const errorMsg = document.getElementById('status-error');
+    const captchaHint = document.getElementById('captcha-hint');
+
+    function captchaResponse() {
+      const field = form.querySelector('textarea[name="h-captcha-response"], input[name="h-captcha-response"]');
+      return field ? field.value : '';
+    }
+
+    let sending = false;
+    function refreshCaptchaState() {
+      if (sending) return;
+      const solved = captchaResponse().length > 0;
+      submitBtn.disabled = !solved;
+      captchaHint.style.display = solved ? 'none' : 'block';
+    }
+    setInterval(refreshCaptchaState, 400);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      if (!captchaResponse()) {
+        refreshCaptchaState();
+        return;
+      }
+      successMsg.style.display = 'none';
+      errorMsg.style.display = 'none';
+      sending = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+      payload.access_key = form.access_key.value;
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then((res) => res.json())
+        .then((json) => {
+          if (json.success) {
+            form.reset();
+            if (window.hcaptcha) { window.hcaptcha.reset(); }
+            successMsg.style.display = 'block';
+          } else {
+            errorMsg.style.display = 'block';
+          }
+        })
+        .catch(() => {
+          errorMsg.style.display = 'block';
+        })
+        .finally(() => {
+          sending = false;
+          submitBtn.textContent = 'Send';
+          refreshCaptchaState();
+        });
+    });
+  </script>
 </body>
 </html>
