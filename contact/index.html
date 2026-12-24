@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Tipolo Design Studio, Port Moody</title>
+<meta name="description" content="Contact Jim Dema-ala at Tipolo Design Studio in Port Moody, BC. Replies within 48 hours.">
+<link rel="canonical" href="https://www.tipolo.ca/contact/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tipolo Design Studio">
+<meta property="og:title" content="Contact | Tipolo Design Studio, Port Moody">
+<meta property="og:description" content="Contact Jim Dema-ala at Tipolo Design Studio in Port Moody, BC. Replies within 48 hours.">
+<meta property="og:url" content="https://www.tipolo.ca/contact/">
+<meta property="og:image" content="https://www.tipolo.ca/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch-icon.png">
+<link rel="preload" href="/assets/roboto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script src="/assets/contact.js" defer></script>
+</head>
+<body class="contact">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+    <a class="logo" href="/"><img src="/assets/logo-inverted.svg" alt="Tipolo Design Studio, home" width="534" height="39"></a>
+    <nav aria-label="Main">
+      <a href="/services/">Services</a>
+      <a href="/store/">Store</a>
+      <a href="/about/">About</a>
+      <a href="/contact/" aria-current="page">Contact</a>
+    </nav>
+</header>
+
+<main id="main">
+<section class="ask-page">
+  <div class="ask-text">
+    <h1>Tell me about your project</h1>
+    <p>I reply within 48 hours.</p>
+  </div>
+
+  <form id="inquiry-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="eb3e74cb-2a36-4678-8cbb-8c00e4bf12bf">
+    <input type="hidden" name="subject" value="New project inquiry from tipolo.ca">
+    <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="pair">
+      <p><label for="name">Name</label><input type="text" id="name" name="name" required autocomplete="name"></p>
+      <p><label for="email">Email</label><input type="email" id="email" name="email" required autocomplete="email"></p>
+    </div>
+    <p><label for="message">Message</label><textarea id="message" name="message" rows="4" required placeholder="What you need, and when you need it"></textarea></p>
+    <p><label for="budget">Budget (CAD)</label>
+      <select id="budget" name="budget">
+        <option>Not sure yet</option>
+        <option>Under $1,500</option>
+        <option>$1,500 to $5,000</option>
+        <option>$5,000 to $10,000</option>
+        <option>Over $10,000</option>
+      </select></p>
+
+    <div class="h-captcha" data-captcha="true"></div>
+    <button class="btn" type="submit" id="submit-btn" disabled>Send</button>
+    <p class="hint" id="captcha-hint">Tick the box above to send.</p>
+    <p class="hint" id="status" role="status" tabindex="-1" hidden></p>
+    <noscript><p class="hint">This form needs JavaScript. You can email me instead.</p></noscript>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="mail" href="mailto:hello@tipolo.ca"><span class="ask">Or email me</span>hello@tipolo.ca</a>
+  <div class="legal">
+    <span>&copy; 2026 Tipolo Design Studio</span>
+    <span>Port Moody, BC</span>
+    <a href="https://www.instagram.com/tipolodesignstudio/" rel="noopener">Instagram</a>
+  </div>
+</footer>
+</body>
+</html>
