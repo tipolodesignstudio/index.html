@@ -11,6 +11,9 @@ it is busy.
 > This prevents pausing. It cannot un-pause. If the project is currently
 > paused, restore it from the Supabase dashboard first.
 
+[`../workflows/supabase-keepalive-mrjo.yml`](../workflows/supabase-keepalive-mrjo.yml)
+does the same for the MRJO Portal (mrjo.tipolo.ca). It needs no secrets.
+
 Everything for this job lives under `.github/`, so none of it is published as
 part of the www.tipolo.ca site.
 
