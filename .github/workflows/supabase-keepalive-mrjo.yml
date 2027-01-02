@@ -1,0 +1,177 @@
+name: Supabase keepalive (MRJO)
+
+# Same job as supabase-keepalive.yml, for the MRJO Portal (mrjo.tipolo.ca).
+# It makes no commit of its own: that workflow's daily commit already stops
+# GitHub disabling the schedules in this repository.
+
+on:
+  schedule:
+    # Every 6 hours. Supabase does not pause on "no activity" but on
+    # insufficient activity: their docs want "a few user requests to the
+    # database each day over the previous week". One request a day sat under
+    # that line and drew pause warnings on 2026-11-15 and 2026-11-28 even
+    # though every run succeeded. Four runs, each making several queries,
+    # clear it with margin and survive GitHub's scheduler dropping some.
+    - cron: '53 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: supabase-keepalive-mrjo
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Touch the keepalive row
+        env:
+          # Public values, already shipped to every browser that opens the portal.
+          # Row-level security limits this key to the one heartbeat row.
+          SUPABASE_URL: https://sfiwfcmsotnagedtuouu.supabase.co
+          SUPABASE_KEY: sb_publishable_9lLIYgMXkpG81jodQV1tdQ_K6UJn5c6
+        run: |
+          set -euo pipefail
+
+          # Deliberately no example hostname appears in any message below.
+          # An example that looks real is too easy to paste in by mistake.
+          help="Open https://supabase.com/dashboard and click your project. The ref is the segment after /project/ in the address bar. Project Settings -> Data API -> Project URL shows the full host, ready to copy."
+
+          url="${SUPABASE_URL:-}"
+          key="${SUPABASE_KEY:-}"
+
+          # A pasted value often carries a trailing newline or stray spaces.
+          url="$(printf '%s' "$url" | tr -d '[:space:]')"
+          key="$(printf '%s' "$key" | tr -d '[:space:]')"
+
+          if [ -z "$url" ] || [ -z "$key" ]; then
+            echo "::error::SUPABASE_URL and SUPABASE_KEY must both be set in this workflow."
+            exit 1
+          fi
+
+          # Accept a dashboard link in place of the API host.
+          case "$url" in
+            */dashboard/project/*)
+              ref="${url##*/project/}"
+              ref="${ref%%/*}"
+              url="https://${ref}.supabase.co"
+              echo "SUPABASE_URL looked like a dashboard link; using the project API host instead."
+              ;;
+          esac
+
+          # Accept a bare host, or a bare project ref.
+          case "$url" in
+            http://*|https://*) ;;
+            *.*) url="https://${url}" ;;
+            *)   url="https://${url}.supabase.co" ;;
+          esac
+
+          url="${url%/}"
+
+          case "${url}${key}" in
+            *"<"*|*">"*)
+              echo "::error::A secret still contains placeholder text in angle brackets. ${help}"
+              exit 1
+              ;;
+          esac
+
+          # Example values that have been pasted in verbatim before.
+          case "$url" in
+            *abcdefghijklmnopqrst*|*project-ref*|*your-project*|*yourproject*|*example*|*xxxx*)
+              echo "::error::SUPABASE_URL is an example value, not a real project ref. ${help}"
+              exit 1
+              ;;
+          esac
+
+          if ! printf '%s' "$url" | grep -Eq '^https://[A-Za-z0-9.-]+$'; then
+            echo "::error::SUPABASE_URL is not a plain https host. ${help}"
+            echo "Diagnostics (no secret values are printed): normalised length ${#url}"
+            exit 1
+          fi
+
+          now="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          body="$(printf '{"last_seen":"%s"}' "$now")"
+          code=""
+          rc=0
+          ok=0
+
+          for attempt in 1 2 3; do
+            : > /tmp/resp.json
+            : > /tmp/curl.err
+
+            set +e
+            code="$(curl -sS -o /tmp/resp.json -w '%{http_code}' \
+              -X PATCH "${url}/rest/v1/keepalive?id=eq.1" \
+              -H "apikey: ${key}" \
+              -H "Authorization: Bearer ${key}" \
+              -H "Content-Type: application/json" \
+              -H "Prefer: return=representation" \
+              --data "$body" 2>/tmp/curl.err)"
+            rc=$?
+            set -e
+
+            # curl 6 is a DNS failure. A paused project still resolves, so this
+            # means the project ref is wrong rather than the project asleep.
+            if [ "$rc" -eq 6 ]; then
+              echo "::error::The host in SUPABASE_URL does not exist in DNS, so the project ref is wrong. This is not a paused project - a paused project still resolves. ${help}"
+              cat /tmp/curl.err || true
+              exit 1
+            fi
+
+            if [ "$code" = "200" ]; then
+              if grep -q '"last_seen"' /tmp/resp.json; then
+                echo "Supabase acknowledged the write at ${now}."
+                cat /tmp/resp.json
+                ok=1
+                break
+              fi
+              echo "::error::HTTP 200 but no row was updated. Run .github/keepalive/keepalive.sql in the Supabase SQL editor: the table needs a row with id = 1, and the RLS update policy must allow this key."
+              cat /tmp/resp.json || true
+              exit 1
+            fi
+
+            # A bad key, URL or schema will not fix itself on retry.
+            if [ "$code" = "401" ] || [ "$code" = "403" ]; then
+              echo "::error::HTTP ${code} - SUPABASE_KEY is wrong, rotated, or is not the anon/publishable key."
+              cat /tmp/resp.json || true
+              exit 1
+            fi
+
+            if [ "$code" = "404" ]; then
+              echo "::error::HTTP 404 - the keepalive table was not found. Run .github/keepalive/keepalive.sql in the Supabase SQL editor, and check SUPABASE_URL points at the right project."
+              cat /tmp/resp.json || true
+              exit 1
+            fi
+
+            echo "Attempt ${attempt} failed with HTTP ${code} (curl exit ${rc}):"
+            cat /tmp/curl.err || true
+            cat /tmp/resp.json || true
+
+            if [ "$attempt" -lt 3 ]; then
+              sleep $((attempt * 10))
+            fi
+          done
+
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::Could not reach Supabase after 3 attempts (last HTTP ${code}, curl exit ${rc}). If the project is paused, restore it from the dashboard first - this workflow prevents pausing, it cannot undo it."
+            exit 1
+          fi
+
+          # The pause check counts user queries, not workflow runs, so one
+          # write per day is not enough on its own. These extra reads are
+          # separate HTTP requests and therefore separate database queries.
+          # They are informational: the write above already proved the setup
+          # works, so a hiccup here must not fail the run.
+          for q in 'select=id' 'select=last_seen&id=eq.1' 'select=id&limit=1'; do
+            c="$(curl -sS -o /dev/null -w '%{http_code}' \
+              "${url}/rest/v1/keepalive?${q}" \
+              -H "apikey: ${key}" \
+              -H "Authorization: Bearer ${key}" 2>/dev/null || echo 000)"
+            echo "  extra read (${q}) -> HTTP ${c}"
+          done
+
+          echo "Done: 1 write + 3 reads this run."
